@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>재난지원 내비게이터 · 판정 API</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1C1E22;--sub:#5B6069;--line:#DCDCD6;--bg:#F6F6F3;--accent:#2F4FA8;--soft:#ECECE8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;font-size:14px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}
+.meta{color:var(--sub);font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.use{background:var(--soft);border-radius:10px;padding:10px;font-size:13px}.use b{display:block}
+pre{background:#1C1E22;color:#E8EAF0;padding:12px;border-radius:8px;overflow:auto;font-size:12px;margin:8px 0;max-height:420px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-weight:600;font-size:12px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.sum div{background:var(--soft);border-radius:8px;padding:8px;text-align:center}.sum b{display:block;font-size:20px}
+@media(max-width:700px){.uses,.sum{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="meta">재난지원 내비게이터 · 기관 연동</div>
+  <h1>판정 API</h1>
+  <div class="meta">피해 조건을 보내면 받을 수 있는 정부·지자체 지원과 기한, 출처를 돌려줘요. 요청 내용은 저장하지 않고 호출 횟수만 세요(월 정산 근거).</div>
+
+  <div class="card">
+    <h2>누가 쓰나요</h2>
+    <div class="uses">
+      <div class="use"><b>손해보험사</b>풍수해보험 접수 고객에게 정부 지원도 함께 안내</div>
+      <div class="use"><b>통신사·포털</b>재난문자 이후 '받을 수 있는 지원' 카드</div>
+      <div class="use"><b>광역·120 콜센터</b>상담원 화면에서 조건만 넣고 바로 확인</div>
+      <div class="use"><b>복지·자원봉사 기관</b>현장 상담 때 놓친 지원 점검</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>바로 실행해 보기 (시연 키)</h2>
+    <div class="row">
+      <select id="sg" aria-label="시·군"><option value="48220">통영시</option><option value="48310">거제시</option></select>
+      <input id="emd" value="광도면" style="width:110px" aria-label="읍면동">
+      <select id="tg" aria-label="피해 대상"><option>주택</option><option>사업장</option></select>
+      <select id="dm" aria-label="피해 유형"><option>침수</option><option>파손</option><option>반파</option><option>전파</option><option>유실</option></select>
+      <input type="date" id="asof" value="2026-09-05" aria-label="기준일">
+      <label class="meta"><input type="checkbox" id="tenant" checked> 세입자</label>
+      <label class="meta">가구원 <input type="number" id="hh" value="3" min="1" max="9" style="width:56px"></label>
+      <button id="run">호출</button>
+    </div>
+    <div id="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>요청 예시</h2>
+<pre id="curl" tabindex="0" aria-label="호출 예시"></pre>
+    <div class="meta">전체 명세: <a href="/docs#/판정%20API">/docs</a> · 엔드포인트: POST /api/v1/eligibility, GET /api/v1/programs, GET /api/v1/usage</div>
+  </div>
+
+  <div class="card" id="mcp">
+    <h2>AI 에이전트 연결 (MCP)</h2>
+    <div class="meta" style="margin-bottom:8px">공공 AI 에이전트(예: 과기정통부 '모두의 AI')나 Claude·ChatGPT 같은 에이전트가 같은 판정 엔진을 도구로 불러 쓸 수 있어요.
+      표준 MCP(Model Context Protocol) Streamable HTTP · 키 없이 읽기 전용 · 요청은 저장하지 않아요.</div>
+    <table>
+      <tr><th style="width:30%">주소</th><td><code id="mcpUrl">/mcp</code></td></tr>
+      <tr><th>list_disasters</th><td>판정할 수 있는 재난, 대상 시·군·읍·면·동, 특별재난지역 선포 일정</td></tr>
+      <tr><th>check_support</th><td>지역·피해 대상·유형(·주거 형태·가족 수)으로 받을 수 있는 지원, 기한, 신청 방법, 기준 금액, 출처, 피해신고서에 표시할 칸</td></tr>
+      <tr><th>get_support_detail</th><td>지원 제도 하나의 조건·서류·금액 기준·근거 법령·출처</td></tr>
+      <tr><th>search_evidence</th><td>질문에 맞는 근거 원문 조각과 출처(답은 만들지 않음 — 에이전트가 근거로만 답하게)</td></tr>
+    </table>
+    <div class="meta" style="margin-top:8px">예: 주민이 에이전트에게 "통영 광도면 세입자인데 집이 잠겼어요"라고 하면 → 에이전트가 check_support(sigungu=통영, emd=광도면, target=주택, damage_type=침수, tenure=세입자) 호출
+      → 규칙 엔진 판정(지원 13건, 기준 금액 371만 원, 신고 기한, 출처)으로 답. 판정은 AI가 아니라 규정 기반 엔진이라 에이전트마다 결과가 같아요.</div>
+<pre>curl -s https://disaster-navi.duckdns.org/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"check_support","arguments":{"sigungu":"통영","emd":"광도면","target":"주택","damage_type":"침수","tenure":"세입자","household_size":3}}}'</pre>
+  </div>
+
+  <div class="card">
+    <h2>지켜야 할 것</h2>
+    <ul class="meta" style="margin:0;padding-left:18px">
+      <li>결과는 규정·고시 기준 안내예요. 지급 결정이 아니며 최종 금액은 시·군·구 조사로 정해져요.</li>
+      <li>결과를 보여줄 때 출처(sources)와 판정 근거 버전(kb_version)을 함께 표시해 주세요.</li>
+      <li>이름·주민번호·전화번호는 보내지 마세요. API는 피해 조건만 받아요.</li>
+      <li>분당 60회 제한. 운영 키는 기관별로 발급하고 호출 수로 정산해요. MCP는 10분에 300회(접속 주소별).</li>
+    </ul>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'demo-key-2026';
+$('#mcpUrl').textContent = location.origin + '/mcp';
+function body() {
+  return {sigungu_code: $('#sg').value, emd: $('#emd').value || null, target: $('#tg').value, damage_type: $('#dm').value,
+          extra: {...($('#tenant').checked ? {is_tenant: true, is_owner: false, is_resident: true} : {}), ...(+$('#hh').value ? {household_size: +$('#hh').value} : {})}, as_of: $('#asof').value};
+}
+function curl() {
+  $('#curl').textContent = `curl -X POST ${location.origin}/api/v1/eligibility \\\n  -H "X-Api-Key: ${KEY}" -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(body())}'`;
+}
+document.querySelectorAll('select,input').forEach(e => e.addEventListener('change', curl));
+$('#run').onclick = async () => {
+  try {
+    const r = await fetch('/api/v1/eligibility', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Api-Key': KEY}, body: JSON.stringify(body())});
+    const d = await r.json(); if (!r.ok) throw new Error(Array.isArray(d.detail) ? d.detail.map(x => x.msg).join(', ') : (d.detail || r.status));
+    const s = d.summary, won = n => n ? n.toLocaleString() + '원' : '-';
+    const top = d.results.filter(x => x.status !== '조건 변경 시 재확인').sort((a, b) => (b.base_amount || 0) - (a.base_amount || 0)).slice(0, 8);
+    $('#out').innerHTML = `<div class="sum"><div><b>${s.available}</b>확인 가능</div><div><b>${s.need_info}</b>추가 확인 필요</div><div><b>${s.recheck}</b>선포 확대 시 해당</div><div><b style="font-size:15px">${won(s.base_amount_confirmed)}</b>기준 금액 합계(원문 확인·조건 충족)${s.base_amount_if_eligible > s.base_amount_confirmed ? `<br><span class="meta">추가 확인 항목 포함 ${won(s.base_amount_if_eligible)}</span>` : ''}</div></div>
+      <table><tr><th>지원</th><th>상태</th><th>기한</th><th>기준 금액</th></tr>${top.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(({'현재 확인 가능': '확인 가능', '조건 변경 시 재확인': '선포 확대 시 해당'})[x.status] || x.status)}</td><td>${x.deadline ? esc(x.deadline) + (x.deadline_passed ? ' (경과)' : '') : '-'}</td><td>${won(x.base_amount)}</td></tr>`).join('')}</table>
+      <details><summary class="meta">응답 원문 (request_id ${esc(d.request_id)} · kb_version ${esc(d.kb_version)} · stored ${d.stored})</summary><pre>${esc(JSON.stringify(d, null, 2))}</pre></details>`;
+  } catch (e) { $('#out').innerHTML = `<p style="color:#B42318">${esc(e.message)}</p>`; }
+};
+curl();
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>재난지원 내비게이터 · 운영자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 11.21. 큰 글씨·적은 글 — 공무원(중장년) 사용 기준: 본문 16px, 버튼 46px, 설명은 '이 기능은?'에 접고, 기능은 탭으로 나눔 */
+:root{--ink:#191F28;--sub:#4E5968;--line:#E5E8EB;--bg:#F2F4F6;--accent:#1B64DA;--soft:#E8F1FD;--warn:#C2410C;--warnsoft:#FFF3E8;--bad:#B42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 16px}
+h1{font-size:26px;margin:0}.lead{margin:4px 0 0;color:var(--sub);font-size:16px}
+.links{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}.links a{color:var(--accent);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.links a::after{content:' ›'}
+h2{font-size:21px;margin:0 0 6px}
+.card{background:#fff;border-radius:18px;padding:24px;margin:14px 0}
+.meta{color:var(--sub);font-size:15px}
+.help{margin:2px 0 12px}.help summary{color:var(--accent);font-weight:700;cursor:pointer;font-size:15px;padding:10px 0;min-height:44px;box-sizing:border-box}.help div{color:var(--sub);font-size:15px;margin-top:6px;background:var(--bg);border-radius:10px;padding:12px 14px}
+button{min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button.ghost{background:var(--soft);color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{min-height:46px;padding:10px 12px;border:1px solid #D1D6DB;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input[type=checkbox]{min-height:0;width:20px;height:20px}
+textarea{width:100%;min-height:96px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.sum .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;text-align:left;min-height:96px}
+.sum .tile span{font-size:15px;color:var(--sub);font-weight:600}.sum .tile b{font-size:30px;line-height:1.2}
+.sum .tile b.hot{color:var(--warn)}.sum .tile b.calm{color:var(--accent);font-size:22px;padding-top:6px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:12px 0;overflow-x:auto}
+.tabs button{flex:0 0 auto;background:#fff;color:var(--sub)}.tabs button.on{background:var(--ink);color:#fff}
+.tabs2{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs2 button{background:var(--bg);color:var(--sub)}.tabs2 button.on{background:var(--accent);color:#fff}
+.scope{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.scope .emds{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:15px}
+.warn{color:var(--warn);font-weight:700}.st-verified{color:var(--accent)}.st-press_only{color:var(--warn)}.st-todo{color:var(--sub)}
+label.f{display:block;margin:12px 0 4px;font-size:15px;color:var(--sub);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;font-size:15px;font-weight:700;border-radius:8px;padding:5px 12px}
+.on{background:var(--accent);color:#fff}.off{background:var(--bg);color:var(--sub)}
+.ok{color:var(--accent);font-weight:700}.bad{color:var(--bad);font-weight:700}
+pre{background:var(--bg);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:15px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}td,th{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}th{color:var(--sub);font-size:15px}
+.big{font-size:18px;font-weight:700;margin:12px 0 4px}
+[data-tab].hide{display:none}
+td a{color:var(--accent);font-weight:700}
+select,input,textarea{max-width:100%}.meta,td{overflow-wrap:anywhere}.row label{max-width:100%;min-width:0}
+@media (max-width:720px){.sum{grid-template-columns:1fr 1fr}.card{padding:18px}h1{font-size:23px}}
+.viewnote{margin-top:12px;padding:10px 14px;border-radius:12px;background:#FFF8EC;color:#7A4B00;font-size:14px;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>운영자 화면</h1>
+  <p class="lead">새 소식을 확인하고 → 맞으면 반영하고 → 바뀐 주민에게 알려요. 반영은 사람이 승인해야만 돼요.</p>
+  <div class="viewnote" id="viewNote" hidden>보기 전용 시연 화면이에요. 둘러보기와 재난 설정 미리보기는 되고, 실제 반영·승인·알림 발송은 운영자 토큰이 있어야 해요.</div>
+  <div class="links"><a href="/gov">지자체 현황판</a><a href="/data">데이터 수집 현황</a><a href="/partner">판정 API</a></div>
+  <div class="row" id="tokBox" style="display:none;margin-top:12px"><input id="tok" type="password" placeholder="운영자 토큰"><button id="tokSave">확인</button></div>
+</div></header>
+<main class="wrap">
+  <section class="sum">
+    <button class="tile" data-go="todo"><span>확인할 선포</span><b id="sPend">-</b></button>
+    <button class="tile" data-go="todo"><span>확인할 지자체 공고</span><b id="sLocal">-</b></button>
+    <button class="tile" data-go="alert"><span>거제·통영 기상특보</span><b id="sWx">-</b></button>
+    <button class="tile" data-go="test"><span>실사용 테스트 참가</span><b id="sUt">-</b></button>
+  </section>
+  <nav class="tabs" id="tabs" aria-label="기능">
+    <button data-tab-btn="todo">확인할 것</button><button data-tab-btn="setup">재난 설정</button><button data-tab-btn="read">공고 읽기</button>
+    <button data-tab-btn="alert">알림·특보</button><button data-tab-btn="test">테스트 기록</button><button data-tab-btn="conn">연결 상태</button>
+  </nav>
+
+  <div class="card" id="wcard" data-tab="todo">
+    <h2>새로 올라온 선포·공고</h2>
+    <details class="help"><summary>이 기능은?</summary><div>정부 보도자료(30분마다)에서 '특별재난지역 선포' 글을 찾으면 AI가 선포 초안을 만들어 여기 올려요. '초안 검토'를 눌러 확인하고 승인해야 반영돼요.<br>거제·통영 시청 게시판의 재난·감면·납부기한·지원금 새 글도 '지자체 공고 확인'으로 올라와요. 원문을 열어 보고 바뀐 내용이 있으면 '공고 읽기'에서 반영하세요.</div></details>
+    <div class="row"><button class="ghost" id="wrun">지금 확인</button><span class="meta" id="wmeta"></span></div>
+    <div id="wres"></div>
+  </div>
+
+  <div class="card" data-tab="todo">
+    <h2>새 지원 후보 — 정부24 공공서비스</h2>
+    <details class="help"><summary>이 기능은?</summary><div>정부24에 등록된 중앙·거제·통영·경남의 혜택 중 재난·이재민 관련인데, 우리 지식베이스에 아직 없는 것을 1주에 한 번 골라 보여 줘요. 원문을 열어 대상·기한을 확인한 뒤 지식베이스에 추가해야 주민 결과에 나와요.</div></details>
+    <div class="row"><button class="ghost" id="g24">후보 보기</button><span class="meta" id="g24meta"></span></div>
+    <div id="g24res"></div>
+  </div>
+
+  <div class="card" id="l2" data-tab="setup">
+    <h2>재난 설정 — 선포 지역·기한 넣기</h2>
+    <details class="help"><summary>이 기능은?</summary><div>공고를 보고 선포 범위와 기한을 직접 넣어요. '미리보기'로 새로 들어오는 읍·면·동과 주민 지원 변화를 본 뒤, 승인자 이름을 적고 '승인·반영'을 눌러야 적용돼요. 반영 기록은 지우지 않고 되돌림 표시만 해요.</div></details>
+    <div class="row"><label>재난 <select id="l2ev"></select></label><span class="meta" id="l2period"></span></div>
+    <div id="l2cur"></div>
+    <div class="tabs2"><button class="on" data-k="declaration">선포·지정 추가</button><button data-k="deadline">기한 추가·연장</button><button data-k="event">새 재난 만들기</button></div>
+    <div id="l2form"></div>
+    <div class="row" style="margin-top:12px"><input id="l2who" placeholder="승인자 이름(필수)"><button class="ghost" id="l2pre">미리보기</button><button id="l2ok" disabled>승인·반영</button></div>
+    <div id="l2res"></div>
+    <details class="help" style="margin-top:14px"><summary>반영 기록 보기</summary><div id="l2log"></div></details>
+  </div>
+
+  <div class="card" data-tab="read">
+    <h2>공고 사진·파일 읽기 (AI)</h2>
+    <details class="help"><summary>이 기능은?</summary><div>시청·세무서 공고 사진이나 한글(hwpx) 파일을 올리면 AI가 대상 지역·기한을 뽑아요. 뽑은 글자가 원문에 그대로 있는지 확인한 칸만 '원문 일치'로 표시하고, 운영자가 승인해야 반영돼요.</div></details>
+    <div class="row">
+      <label class="ghost" style="display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:700;cursor:pointer">파일 고르기<input type="file" id="img" accept="image/*,.pdf,.hwpx" style="display:none"></label>
+      <button id="run">읽기</button>
+      <button class="ghost" id="sample">예시 공고로 해 보기</button>
+    </div>
+    <div id="nres"></div>
+  </div>
+
+  <div class="card" data-tab="read">
+    <h2>게시판 글 분류 (시연)</h2>
+    <details class="help"><summary>이 기능은?</summary><div>행안부·국세청·중기부·거제시·통영시 게시판 글을 규칙으로 먼저 가르고, 애매한 글만 AI(HCX-DASH-002)가 한 번 더 분류해요. AI가 댄 근거 문장이 원문에 있어야 인정해요.</div></details>
+    <div class="row"><button class="ghost" id="board">시연용 게시글 8건 분류</button></div>
+    <div id="bres"></div>
+  </div>
+
+  <div class="card" data-tab="alert">
+    <h2>기상특보·재난문자</h2>
+    <details class="help"><summary>이 기능은?</summary><div>거제·통영에 호우·태풍 특보가 발효 중이면, 확인한 뒤 구독자에게 '치우기 전에 사진부터' 안내를 보내요. 재난문자는 시청이 보낸 피해 신고·지원 안내를 먼저 보여 줘요. 둘 다 지원 판정에는 쓰지 않아요.</div></details>
+    <div class="row"><button class="ghost" id="wx">특보 확인</button><button class="ghost" id="dmsg">최근 재난문자</button>
+      <label class="row" style="gap:6px"><input type="checkbox" id="wxlive"> 실제 발송</label>
+      <button id="pre">‘복구 전 촬영’ 안내 보내기</button></div>
+    <div id="wxres"></div>
+  </div>
+
+  <div class="card" data-tab="alert">
+    <h2>바뀐 주민에게 알림 보내기</h2>
+    <details class="help"><summary>이 기능은?</summary><div>반영한 뒤 구독자를 다시 판정해서, 받을 지원이 바뀐 사람에게만 알려요. '실제 발송'을 켜지 않으면 미리보기만 해요.</div></details>
+    <div class="row">
+      <label>기준일 <input type="date" id="asof" value="2026-09-05"></label>
+      <label class="row" style="gap:6px"><input type="checkbox" id="live"> 실제 발송</label>
+      <button id="upd">다시 판정하고 알리기</button>
+    </div>
+    <div id="ures"></div>
+  </div>
+
+  <div class="card" id="ut" data-tab="test">
+    <h2>실사용 테스트 기록</h2>
+    <details class="help"><summary>이 기능은?</summary><div>참가자에게 <b>https://disaster-navi.duckdns.org/?t=P01</b>처럼 번호를 붙인 링크를 주면, 첫 화면에서 동의한 사람만 누른 순서·걸린 시간이 쌓여요. 적은 글·주소·사진은 기록하지 않고 90일 뒤 지워요.</div></details>
+    <div class="row"><button id="utCsv">엑셀로 받기 (한 사람 한 줄)</button><button id="utCsvE" class="ghost">누른 순서 전체 받기</button><button id="utLoad" class="ghost">새로 고침</button></div>
+    <div id="utSum" style="margin-top:14px"></div>
+    <div id="utTbl" style="margin-top:8px;overflow-x:auto"></div>
+  </div>
+
+  <div class="card" data-tab="conn">
+    <h2>연결 상태</h2>
+    <div class="row" id="status"></div>
+    <details class="help" style="margin-top:12px"><summary>키는 어디에?</summary><div>서버 .env에만 저장해요 — CLOVA_OCR_URL/SECRET, CLOVA_STUDIO_KEY, SENS_ACCESS_KEY/SECRET_KEY/SERVICE_ID/FROM, KMA_KEY, SAFETYDATA_KEY, SHELTER_KEY, DISASTER_MSG_KEY, CLARITY_PROJECT_ID</div></details>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tok = () => { try { return localStorage.getItem('adminToken') || ''; } catch { return ''; } };
+// 보기 전용 시연(11.28.): ?view=1 로 열면 토큰 없이 현황·재난 설정·선포 감지·미리보기만 — 반영·승인·발송은 토큰이 있어야
+const VIEW = new URLSearchParams(location.search).has('view') && !tok();
+const VIEW_OK = ['/api/admin/status', '/api/admin/layer2', '/api/admin/watch', '/api/admin/layer2/preview', '/api/weather'];
+const VIEW_MSG = '보기 전용 시연 화면이에요 — 반영·승인·발송은 운영자 토큰이 있어야 해요';
+async function api(p, body) {
+  if (VIEW && !VIEW_OK.includes(p.split('?')[0])) throw new Error(VIEW_MSG);
+  const H = {'Content-Type': 'application/json', 'X-Admin-Token': tok(), 'X-Admin-View': VIEW ? '1' : ''};
+  const r = await fetch(p, body ? {method: 'POST', headers: H, body: JSON.stringify(body)} : {headers: H});
+  if (r.status === 401) { if (!VIEW) $('#tokBox').style.display = 'flex'; throw new Error(VIEW ? VIEW_MSG : '운영자 토큰을 입력해 주세요'); }
+  const d = await r.json(); if (!r.ok) throw new Error(d.detail || r.status); return d;
+}
+// 새 지원 후보(11.21.)
+$('#g24').onclick = async () => {
+  try {
+    const d = await api('/api/admin/gov24-candidates');
+    if (!d.available) { $('#g24res').innerHTML = `<p class="meta">${esc(d.message || '데이터 연결 전')}</p>`; return; }
+    const items = d.items || [];
+    const bv = d.by_verdict || {};
+    $('#g24meta').textContent = `정부24 ${d.scanned}건 중 재난 관련 ${items.length}건 — ${Object.entries(bv).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(' · ')} · ${String(d.fetched_at || '').replace('T', ' ').slice(0, 16)}`;
+    $('#g24res').innerHTML = items.length ? `<table><tr><th style="width:30%">지원</th><th>대상 · 내용</th><th style="width:16%"></th></tr>${items.slice(0, 40).map(i => `<tr><td><b>${esc(i.name)}</b><div class="meta">${esc(i.org)}${i.dept ? ' · ' + esc(i.dept) : ''}</div></td><td>${esc(i.target)}<div class="meta">${esc(i.content)}</div></td><td>${!i.verdict || i.verdict === 'candidate' ? `<span class="warn">${esc(i.verdict_label)}</span>` : `<span class="meta">${esc(i.verdict_label)}${i.kb ? ' (' + esc(i.kb) + ')' : ''}</span>`}${i.note ? `<div class="meta">${esc(i.note)}</div>` : ''}${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">원문 보기</a>` : ''}</td></tr>`).join('')}</table>` : '<p class="meta">재난 관련 후보가 없어요.</p>';
+  } catch (e) { $('#g24res').textContent = e.message; }
+};
+// 탭(11.21.) — 한 번에 한 기능만, 주소 뒤 #탭 이름으로 기억
+function go(t) {
+  if (!document.querySelector(`[data-tab="${t}"]`)) t = 'todo';
+  document.querySelectorAll('[data-tab]').forEach(c => c.classList.toggle('hide', c.dataset.tab !== t));
+  document.querySelectorAll('[data-tab-btn]').forEach(b => b.classList.toggle('on', b.dataset.tabBtn === t));
+  try { history.replaceState(null, '', '#' + t); } catch {}
+  $('#tabs').scrollIntoView({block: 'start'});
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tab-btn],[data-go]'); if (b) go(b.dataset.tabBtn || b.dataset.go); });
+go(location.hash.slice(1) || 'todo'); window.scrollTo(0, 0);
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+const tile = (id, v, cls = '') => { const el = $(id); el.textContent = v; el.className = cls; };
+if (VIEW) {
+  $('#viewNote').hidden = false;
+  document.querySelectorAll('.links a').forEach(a => { if (a.getAttribute('href') === '/gov') a.href = '/gov?view=1'; });
+  ['wrun', 'g24', 'run', 'sample', 'board', 'pre', 'upd', 'utCsv', 'utCsvE', 'utLoad', 'l2ok'].forEach(id => { const b = $('#' + id); if (b) { b.disabled = true; b.title = VIEW_MSG; } });
+  ['wxlive', 'live'].forEach(id => { const c = $('#' + id); if (c) c.disabled = true; });
+}
+$('#tokSave').onclick = () => { try { localStorage.setItem('adminToken', $('#tok').value); } catch {} $('#tokBox').style.display = 'none'; status(); l2load(); };
+async function status() {
+  const s = await api('/api/admin/status');
+  const p = (on, t) => `<span class="pill ${on ? 'on' : 'off'}">${t} ${on ? '연결' : '미연결'}</span>`;
+  $('#status').innerHTML = p(s.clova_ocr, '글자 읽기(CLOVA OCR)') + p(s.clova_studio, 'AI(CLOVA Studio)') + p(s.sens_live, '문자 발송(SENS)') + p(s.push, '휴대폰 알림') + p(s.riskzone, '재해위험지구') + p(s.weather, '기상특보') + p(s.crisis, '위기 데이터(제공분 없음)') + `<div class="meta" style="width:100%;margin-top:8px">문자 구독 ${s.subscribers}명 · 푸시 구독 ${s.push_subscribers ?? 0}명${s.feedback ? ` · '도움이 됐나요' ${s.feedback.responses}명 응답${s.feedback.helpful_rate != null ? `, 도움 됐어요 ${s.feedback.helpful_rate}%` : ''}${(s.feedback.by_ui || []).filter(u => u.responses).map(u => ` · ${u.ui === 'B' ? 'B안(글 줄임)' : 'A안'} ${u.responses}명${u.helpful_rate != null ? ' ' + u.helpful_rate + '%' : ''}`).join('')}` : ''}</div>`;
+}
+let CAND = null;
+function showNotice(d) {
+  CAND = d.candidate; const f = CAND.fields || {};
+  const v = f.verified_fields || {};
+  const row = (k, label, val) => `<tr><th>${label}</th><td>${esc(Array.isArray(val) ? val.join(', ') : val)}</td><td>${v[k] === undefined ? '' : v[k] ? '<span class="ok">원문 일치</span>' : '<span class="bad">불일치</span>'}</td></tr>`;
+  $('#nres').innerHTML = `<div class="meta" style="margin-top:8px">${esc(d.source)} · 추출: ${f.method === 'rule' ? '규칙으로 전 항목 추출(빈 칸이 있을 때만 CLOVA Studio 호출)' : esc(f.method.replace('llm', 'CLOVA Studio'))}</div>
+    <table>${row('issuer', '발표 기관', f.issuer)}${row('regions', '대상 지역', f.regions)}${row('item', '대상', f.item)}${row('original', '당초 기한', f.original)}${row('new', '변경 기한', f.new)}${row('note', '비고', f.note)}</table>
+    <p><b>판정: ${esc(CAND.status)}</b>${CAND.deadline_id ? ` — ${esc(CAND.deadline_id)}` : ''}${CAND.from ? ` (${esc(CAND.from)} → ${esc(CAND.to)})` : ''}${CAND.reason ? ` — ${esc(CAND.reason)}` : ''}</p>
+    ${['변경 후보', '신규 후보'].includes(CAND.status) ? `<div class="row">${CAND.status === '신규 후보' ? '<input id="pid" placeholder="연결할 지원 ID (예: T01)">' : ''}<input id="who" placeholder="승인자 이름"><button id="ok">원문 확인 후 승인·반영</button></div>` : ''}
+    <details><summary class="meta">OCR 원문 보기</summary><pre>${esc(d.lines.join('\n'))}</pre></details>`;
+  const ok = $('#ok'); if (ok) ok.onclick = async () => {
+    try { const r = await api('/api/admin/notice/approve', {candidate: CAND, program_id: ($('#pid') || {}).value || null, approver: $('#who').value || '운영자'});
+      $('#nres').insertAdjacentHTML('beforeend', `<p class="ok">반영됨: ${esc(r.applied.id)} → ${esc(r.applied.date)}</p>`); } catch (e) { alert(e.message); }
+  };
+}
+$('#sample').onclick = async () => { try { showNotice(await api('/api/admin/notice', {sample: true})); } catch (e) { $('#nres').textContent = e.message; } };
+$('#run').onclick = () => {
+  const f = $('#img').files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = async () => { try { showNotice(await api('/api/admin/notice', {image_base64: rd.result, filename: f.name})); } catch (e) { $('#nres').textContent = e.message; } };
+  rd.readAsDataURL(f);
+};
+$('#upd').onclick = async () => {
+  try {
+    const d = await api('/api/admin/update', {as_of: $('#asof').value, live: $('#live').checked});
+    $('#ures').innerHTML = d.notifications.length ? `<table><tr><th>대상</th><th>종류</th><th>문자 내용</th></tr>${d.notifications.map(n => `<tr><td>${esc(n.phone)}</td><td>${n.type}${n.error ? ' · ' + esc(n.error) : (n.dry_run ? ' · 미리보기' : ' · 발송 요청 완료')}</td><td>${esc(n.text)}</td></tr>`).join('')}</table>` : '<p class="meta">바뀐 지원이 있는 구독자가 없어요.</p>';
+    status();
+  } catch (e) { $('#ures').textContent = e.message; }
+};
+$('#board').onclick = async () => {
+  try {
+    const d = await api('/api/admin/board');
+    const ai = d.filter(x => x.method !== 'rule'), cut = t => t.length > 18 ? t.slice(0, 18) + '…' : t;
+    const head = `<div class="meta" style="margin:6px 0">${d.length}건 중 규칙으로 관련 ${d.filter(x => x.method === 'rule' && x.relevant).length}건 · 규칙으로 제외 ${d.filter(x => x.method === 'rule' && !x.relevant).length}건 · <b>애매한 ${ai.length}건은 HCX-DASH-002 2차 분류</b>(관련 ${ai.filter(x => x.relevant).length}건)</div>`;
+    $('#bres').innerHTML = head + `<table><tr><th style="width:17%">기관</th><th style="width:33%">제목</th><th style="width:17%">분류</th><th>판단 · 근거</th></tr>${d.map(x => `<tr${x.method !== 'rule' ? ' style="background:#F3F6FD"' : ''}><td>${esc(x.source)}</td><td>${esc(x.title)}</td><td>${x.relevant ? `<span class="ok">관련</span> ${esc(x.types.join(', '))}` : '<span class="meta">제외</span>'}</td><td class="meta">${x.method === 'rule' ? '규칙' + (x.evidence.length ? ' · ' + esc(x.evidence.join(', ')) : '') : '<b>HCX-DASH-002</b> 2차 분류<br>근거(원문 확인) “' + esc(cut(x.evidence[0] || '')) + '”'}${x.relevant && x.types.includes('선포') ? `<br><button class="ghost" data-draft="${d.indexOf(x)}" style="margin-top:4px">재난 설정 초안 만들기</button>` : ''}</td></tr>`).join('')}</table>`;
+    document.querySelectorAll('[data-draft]').forEach(b => b.onclick = () => {
+      const x = d[+b.dataset.draft], live = L2.events.find(e => !e.demo);
+      if (live) { $('#l2ev').value = live.id; l2cur(); }
+      document.querySelector('.tabs2 [data-k="declaration"]').click();
+      $('#f_txt').value = `${x.title}\n${x.body || ''}`; $('#f_turl').value = '';
+      go('setup'); l2ai();
+    });
+  } catch (e) { $('#bres').textContent = e.message; }
+};
+const wxShow = d => {
+  const act = (d.active || []).map(a => `${esc(a.name)} ${esc(a.kind)}`).join(', ');
+  return `<p>${d.available ? (act ? `<span class="bad">발효 중: ${act}</span>` : '<span class="ok">거제·통영에 발효 중인 호우·태풍 특보 없음</span>') : esc(d.message)}</p>`
+    + (d.latest_at ? `<p class="meta">최신 통보문 ${esc(d.latest_at)} · 최근 3일 ${d.count}건 · ${esc(d.source || '')}</p>` : '')
+    + ((d.history || []).length ? `<table><tr><th>발표</th><th>내용</th></tr>${d.history.map(h => `<tr><td>${esc(h.at)}</td><td>${esc(h.title)}</td></tr>`).join('')}</table>` : '');
+};
+// (11.13. 특보 결과가 같은 id의 '선포 자동 감지' 칸에 그려져 승인 대기함을 덮던 문제 → wxres로 분리)
+// 긴급재난문자(11.21.) — 피해 신고 접수·임시주거·지원금 안내 문자를 먼저
+$('#dmsg').onclick = async () => {
+  try {
+    const d = await (await fetch('/api/disaster-msgs')).json();
+    if (!d.available) { $('#wxres').innerHTML = `<p class="meta">${esc(d.message || '재난문자 데이터 없음')}</p>`; return; }
+    const ms = [...d.messages].sort((a, b) => (b.support - a.support));
+    $('#wxres').innerHTML = `<p class="meta">${esc(d.source)} · 받은 시각 ${esc(d.fetched_at)}</p>` + (ms.length ? `<table><tr><th style="width:22%">시각·지역</th><th>내용</th></tr>${ms.map(m => `<tr><td>${m.support ? '<span class="warn">지원·신고 안내</span><br>' : ''}<span class="meta">${esc((m.at || '').replace('T', ' ').slice(0, 16))}<br>${esc(m.region)}</span></td><td>${esc(m.text)}</td></tr>`).join('')}</table>` : '<p class="meta">최근 7일 거제·통영 재난문자가 없어요.</p>');
+  } catch (e) { $('#wxres').textContent = e.message; }
+};
+$('#wx').onclick = async () => { try { $('#wxres').innerHTML = wxShow(await api('/api/weather')); } catch (e) { $('#wxres').textContent = e.message; } };
+$('#pre').onclick = async () => {
+  try {
+    const d = await api('/api/admin/prealert', {live: $('#wxlive').checked});
+    $('#wxres').innerHTML = wxShow(d.weather) + (!d.text ? `<p class="meta">${esc(d.message)}</p>` : (d.message ? `<p class="meta">${esc(d.message)}</p>` : '') + `<pre>${esc(d.text)}</pre>` + (d.sent.length ? `<table><tr><th>대상</th><th>결과</th></tr>${d.sent.map(n => `<tr><td>${esc(n.phone)}</td><td>${n.error ? esc(n.error) : (n.dry_run ? '미리보기' : '발송 요청 완료')}</td></tr>`).join('')}</table>` : '<p class="meta">해당 시·군 구독자가 없어요.</p>'));
+  } catch (e) { $('#wxres').textContent = e.message; }
+};
+
+// ── 재난 설정(Layer 2) ─────────────────────────────
+let L2 = null, L2K = 'declaration', L2LAST = null;
+const l2ev = () => L2.events.find(e => e.id === $('#l2ev').value);
+const st = s => `<span class="st-${s}">${{verified: '원문 확인', press_only: '보도 기준', todo: '규정상 기본'}[s] || s}</span>`;
+const areaName = (ev, c) => (ev.areas.find(a => a.sigungu_code === c) || {}).sigungu || c;
+async function l2load(keep) {
+  L2 = await api('/api/admin/layer2');
+  const cur = keep || $('#l2ev').value;
+  $('#l2ev').innerHTML = L2.events.map(e => `<option value="${e.id}">${esc(e.name)}${e.demo ? '' : ' (운영 중)'}</option>`).join('');
+  if (cur && L2.events.some(e => e.id === cur)) $('#l2ev').value = cur;
+  l2cur(); l2form();
+  $('#l2log').innerHTML = L2.log.length ? `<table><tr><th>#</th><th>시각</th><th>종류</th><th>내용</th><th>승인</th><th></th></tr>${L2.log.map(x => `<tr${x.undone ? ' style="color:#A0A8B2;text-decoration:line-through"' : ''}><td>${x.seq}</td><td>${esc(x.at)}</td><td>${{declaration: '선포', deadline: '기한', event: '새 재난'}[x.kind]}</td><td>${esc(x.kind === 'event' ? x.data.name : x.kind === 'declaration' ? x.data.date + ' ' + x.data.type : x.data.date + ' ' + x.data.program_id)}</td><td>${esc(x.approver)}</td><td>${x.undone ? '되돌림' : `<button class="ghost" data-undo="${x.seq}">되돌리기</button>`}</td></tr>`).join('')}</table>` : '<p class="meta">아직 화면에서 반영한 변경이 없어요.</p>';
+  document.querySelectorAll('[data-undo]').forEach(b => b.onclick = async () => {
+    if (!$('#l2who').value) { alert('되돌리는 사람 이름을 승인자 칸에 넣어 주세요'); return; }
+    try { await api('/api/admin/layer2/undo', {seq: +b.dataset.undo, approver: $('#l2who').value}); await l2load(); $('#l2res').innerHTML = `<p class="ok">#${b.dataset.undo} 변경을 되돌렸어요.</p>`; } catch (e) { alert(e.message); }
+  });
+}
+function l2cur() {
+  const ev = l2ev(); if (!ev) return;
+  $('#l2period').textContent = `${ev.hazard} · ${ev.period.start} ~ ${ev.period.end} · 시·군 ${ev.areas.length}곳`;
+  const sc = d => d.scope.map(s => `${areaName(ev, s.sigungu_code)} ${s.emd === '*' ? '전역' : s.emd.join('·')}`).join(', ');
+  $('#l2cur').innerHTML = `<table style="margin-top:8px"><tr><th style="width:22%">${ev.zone_verb}</th><th>범위</th><th style="width:16%">근거</th></tr>${ev.declarations.map(d => `<tr><td>${d.date}${d.until ? ' ~ ' + d.until : ''}<br><span class="meta">${esc(d.type)}</span></td><td>${esc(sc(d))}</td><td>${st(d.status)}${d.by ? '<br><span class="meta">화면 반영 #' + d.by.seq + '</span>' : ''}</td></tr>`).join('') || `<tr><td colspan="3" class="meta">아직 ${ev.zone_verb}가 없어요</td></tr>`}</table>
+    <table style="margin-top:6px"><tr><th style="width:22%">기한</th><th>지원</th><th style="width:16%">근거</th></tr>${ev.deadlines.map(d => `<tr><td>${d.date}</td><td>${esc(d.name)} <span class="meta">${d.applies_to === '*' ? '전체' : [].concat(d.applies_to).map(c => areaName(ev, c)).join('·')}${d.supersedes ? ' · ' + d.supersedes + ' 대체' : ''}</span></td><td>${st(d.status)}${d.by ? '<br><span class="meta">화면 반영 #' + d.by.seq + '</span>' : ''}</td></tr>`).join('')}</table>`;
+}
+const srcForm = () => `<label class="f">근거(공고·보도자료 제목, 필수)</label><input id="f_st" style="width:100%" placeholder="예: 행정안전부 「태풍 힌남노 피해 특별재난지역 선포」">
+  <div class="row" style="margin-top:6px"><input id="f_su" style="flex:1" placeholder="근거 주소(https://…)"><label class="row" style="gap:4px"><input type="checkbox" id="f_so"> 공식 원문(정부·지자체 발표)</label></div>`;
+function l2form() {
+  const ev = l2ev(); $('#l2ok').disabled = true; $('#l2res').innerHTML = '';
+  if (L2K === 'declaration') {
+    // 고용위기(11.11.): '지정'·'지정 기간 연장' + 끝나는 날(이 날이 우대 지원 신청 기한)
+    const emp = ev.zone_verb === '지정', last = ev.declarations.map(d => d.until).filter(Boolean).sort().pop();
+    $('#l2form').innerHTML = `<div style="background:#F3F6FD;border-radius:10px;padding:10px 12px;margin:8px 0">
+        <b>보도자료로 채우기</b> <span class="meta">AI — 붙여 넣으면 아래 칸을 채우고 미리보기까지 보여 줘요. 원문에 없는 지역·날짜는 버리고, 반영은 승인해야 돼요.</span>
+        <textarea id="f_txt" rows="4" style="width:100%;margin-top:6px" placeholder="행정안전부 보도자료나 기관 게시글 본문을 붙여 넣으세요"></textarea>
+        <div class="row" style="margin-top:6px"><input id="f_turl" style="flex:1" placeholder="원문 주소(선택 — go.kr·korea.kr이면 공식 원문으로 표시)"><button class="ghost" id="f_ai">AI로 채우기</button></div>
+        <div id="f_aiout"></div></div>
+      <div class="row"><label>${emp ? '지정(발표)일' : '선포일'} <input type="date" id="f_d" value="${emp ? new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : ev.period.end}"></label><label>종류 <input id="f_t" value="${emp ? (ev.declarations.length ? '지정 기간 연장' : '지정') : (ev.declarations.length ? '특별재난지역 추가 선포' : '특별재난지역 선포')}" style="width:220px"></label>
+      ${emp ? `<label>지정 기간 끝 <input type="date" id="f_u"></label>` : ''}</div>
+      ${emp ? `<div class="meta">지금 지정 기간 끝: ${last || '없음'} — 연장이면 새 끝나는 날을 넣어요. 이 날이 우대 지원의 신청 기한이 돼요.</div>` : ''}
+      <label class="f">${emp ? '지정' : '선포'} 지역 — 시·군을 고르고 전역 또는 읍·면·동</label>${ev.areas.map(a => `<div class="scope" data-c="${a.sigungu_code}"><label class="row" style="gap:6px"><input type="checkbox" class="sc-on"> <b>${esc(a.sigungu)}</b>
+        <select class="sc-mode"><option value="*">전역</option>${a.emd.length ? '<option value="part">일부 읍·면·동</option>' : ''}</select></label>
+        <div class="emds" hidden>${a.emd.map(e => `<label><input type="checkbox" value="${esc(e)}"> ${esc(e)}</label>`).join('')}</div></div>`).join('')}${srcForm()}`;
+    document.querySelectorAll('.sc-mode').forEach(m => m.onchange = () => { m.closest('.scope').querySelector('.emds').hidden = m.value !== 'part'; });
+    $('#f_ai').onclick = l2ai;
+  } else if (L2K === 'deadline') {
+    const common = ['D01', 'D03', 'T01', 'S33'].filter(id => L2.programs.some(p => p.id === id));
+    $('#l2form').innerHTML = `<div class="row"><label>지원 <select id="f_p">${L2.programs.map(p => `<option value="${p.id}"${p.id === 'D01' ? ' selected' : ''}>${p.id} ${esc(p.name)}</option>`).join('')}</select></label><label>기한 <input type="date" id="f_d"></label></div>
+      <div class="row" style="margin-top:6px"><label>적용 시·군 <select id="f_c"><option value="*">전체</option>${ev.areas.map(a => `<option value="${a.sigungu_code}">${esc(a.sigungu)}</option>`).join('')}</select></label>
+        <label>바꿀 기존 기한 <select id="f_sup"><option value="">없음(새 기한)</option>${ev.deadlines.map(d => `<option value="${d.id}">${d.id} · ${d.date} ${esc(d.name)}</option>`).join('')}</select></label></div>
+      <label class="f">안내 문구(선택)</label><input id="f_n" style="width:100%" placeholder="예: 피해 규모를 고려해 신고 기간 연장">${srcForm()}`;
+  } else {
+    $('#l2form').innerHTML = `<div class="row"><label>이름 <input id="f_name" style="width:280px" placeholder="예: 2022년 9월 태풍 힌남노 (포항·경주)"></label><label>유형 <select id="f_h">${L2.hazards.map(h => `<option>${h}</option>`).join('')}</select></label></div>
+      <div class="row" style="margin-top:6px"><label>시작 <input type="date" id="f_s"></label><label>종료 <input type="date" id="f_e"></label></div>
+      <label class="f">대상 시·군 — 한 줄에 하나: 코드 이름 읍면동…(읍·면·동을 비우면 전역 선포만 고를 수 있어요)</label>
+      <textarea id="f_a" placeholder="47110 포항시&#10;47130 경주시"></textarea>
+      <div class="meta">신고 기한은 규정상 기본(종료일 + 10일)으로 자동으로 만들고, 거제·통영 전용 지원(국세청 직권 연장, 시 자체 지원)은 빼요. 금액은 현행 고시 단가예요.
+        유형을 '산불'로 고르면 사회재난으로 만들어요 — 선포돼야 지원이 시작되고, 주거비·세입자·교육비는 사회재난 단가 고시로 바로 확인 가능, 나머지는 이 재난 발표 확인 전까지 '추가 확인 필요', 신고 기한은 시·군 공고로 넣어요.</div>`;
+  }
+}
+function l2body() {
+  const src = () => ({title: $('#f_st').value, url: $('#f_su').value, official: $('#f_so').checked});
+  if (L2K === 'declaration') {
+    const scope = [...document.querySelectorAll('.scope')].filter(x => x.querySelector('.sc-on').checked).map(x => ({
+      sigungu_code: x.dataset.c, emd: x.querySelector('.sc-mode').value === '*' ? '*' : [...x.querySelectorAll('.emds input:checked')].map(i => i.value)}));
+    return {date: $('#f_d').value, type: $('#f_t').value, scope, source: src(), ...($('#f_u') && $('#f_u').value ? {until: $('#f_u').value} : {})};
+  }
+  if (L2K === 'deadline') return {program_id: $('#f_p').value, date: $('#f_d').value, sigungu_code: $('#f_c').value === '*' ? '*' : [$('#f_c').value], supersedes: $('#f_sup').value, note: $('#f_n').value, source: src()};
+  const areas = $('#f_a').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [c, n, ...e] = l.split(/[\s,]+/); return {sigungu_code: c, sigungu: n, emd: e}; });
+  return {name: $('#f_name').value, hazard: $('#f_h').value, start: $('#f_s').value, end: $('#f_e').value, areas};
+}
+document.querySelectorAll('.tabs2 button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs2 button').forEach(x => x.classList.toggle('on', x === b)); L2K = b.dataset.k; l2form(); });
+$('#l2ev').onchange = () => { l2cur(); l2form(); };
+$('#l2form').addEventListener('input', () => { if (!$('#l2ok').disabled) { $('#l2ok').disabled = true; $('#l2res').insertAdjacentHTML('beforeend', '<p class="warn">칸이 바뀌었어요 — 미리보기를 다시 눌러 주세요</p>'); } });
+$('#l2pre').onclick = async () => {
+  try {
+    L2LAST = {kind: L2K, event_id: $('#l2ev').value, data: l2body()};
+    if (L2K === 'event') { $('#l2res').innerHTML = `<p class="meta">새 재난 「${esc(L2LAST.data.name)}」 — 시·군 ${L2LAST.data.areas.length}곳${L2LAST.data.hazard === '산불' ? ' · 사회재난(특별재난지역 선포 뒤부터 지원)' : ''}. 반영하면 주민 화면 재난 목록에 바로 나타나요(시연 재난으로 표시).</p>`; $('#l2ok').disabled = false; return; }
+    l2show(await api('/api/admin/layer2/preview', L2LAST));
+  } catch (e) { $('#l2res').innerHTML = `<p class="bad">${esc(e.message)}</p>`; $('#l2ok').disabled = true; }
+};
+function l2show(d) {
+    $('#l2res').innerHTML = (d.warnings || []).map(w => `<p class="warn">${esc(w)}</p>`).join('')
+      + (d.until_change ? `<p><b>지정 기간 ${esc(d.until_change.from || '없음')} → ${esc(d.until_change.to)}</b> — 우대 지원 신청 기한이 함께 늘어나요</p>` : '')
+      + (d.newly_in_zone ? `<p><b>새로 ${esc(l2ev().zone_verb === '지정' ? '지정 범위' : '특별재난지역')}에 들어오는 곳 ${d.newly_in_zone.length}곳</b> — ${esc(d.newly_in_zone.join(', ') || '없음')}</p>
+         <p>예시: ${esc(d.sample.who)} — 확인 가능한 지원 ${d.sample.before}건 → <b>${d.sample.after}건</b>${d.sample.new.length ? ` (새로: ${esc(d.sample.new.join(', '))})` : ''}</p>
+         ${d.subscribers !== undefined ? `<p>알림 대상 구독자 <b>${d.subscribers}명</b> — 반영 후 '반영 후 알림 실행'에서 보낼 수 있어요</p>` : ''}` : `<p>반영 내용: ${esc(d.item.program_id)} 기한 ${esc(d.item.date)}${d.item.supersedes ? ` (${esc(d.item.supersedes)} 대체)` : ''} · 근거 ${st(d.item.verification.status)}</p>`);
+    $('#l2ok').disabled = false;
+}
+// AI ⑥ 선포 보도자료 → 칸 채우기 → 바로 미리보기 (11.11.)
+function l2fill(dt) {
+  $('#f_d').value = dt.date || ''; if (dt.type) $('#f_t').value = dt.type;
+  if ($('#f_u') && dt.until) $('#f_u').value = dt.until;
+  document.querySelectorAll('.scope').forEach(x => {
+    const sc = dt.scope.find(z => z.sigungu_code === x.dataset.c), mode = x.querySelector('.sc-mode');
+    x.querySelector('.sc-on').checked = !!sc;
+    if (!sc) return;
+    mode.value = sc.emd === '*' ? '*' : 'part'; x.querySelector('.emds').hidden = sc.emd === '*';
+    x.querySelectorAll('.emds input').forEach(i => { i.checked = sc.emd !== '*' && sc.emd.includes(i.value); });
+  });
+  $('#f_st').value = dt.source.title || ''; $('#f_su').value = dt.source.url || ''; $('#f_so').checked = !!dt.source.official;
+}
+async function l2ai() {
+  $('#f_aiout').innerHTML = '<p class="meta">읽는 중…</p>'; $('#l2res').innerHTML = ''; $('#l2ok').disabled = true;
+  try {
+    const d = await api('/api/admin/layer2/draft', {event_id: $('#l2ev').value, text: $('#f_txt').value, url: $('#f_turl').value});
+    l2fill(d.data);
+    $('#f_aiout').innerHTML = `<p class="meta" style="margin-top:6px">${esc(d.method)} 방식으로 채웠어요 — 근거 문장을 확인하세요</p><table>${d.evidence.map(e => `<tr><td style="width:30%"><b>${esc(e.field)}</b></td><td class="meta">“${esc(e.text)}”</td></tr>`).join('')}</table>`
+      + (d.dropped.length ? `<p class="meta">이미 선포된 지역이라 뺐어요: ${esc(d.dropped.join(', '))}</p>` : '')
+      + (d.same_as ? `<p class="ok">이미 같은 선포가 반영돼 있어요 (${esc(d.same_as.id)} · ${esc(d.same_as.date)} ${esc(d.same_as.type)}) — AI 초안이 원문 대조로 넣은 기존 데이터와 일치해요. 다시 반영할 필요는 없어요.</p>` : '')
+      + (d.missing.length ? `<p class="warn">원문에서 못 찾았어요: ${esc(d.missing.join(', '))} — 칸에 직접 넣고 '미리보기'를 눌러 주세요</p>` : '')
+      + (d.preview_error ? `<p class="warn">${esc(d.preview_error)}</p>` : '');
+    if (d.preview && !d.same_as) { L2LAST = {kind: 'declaration', event_id: $('#l2ev').value, data: l2body()}; l2show(d.preview); }
+  } catch (e) { $('#f_aiout').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
+}
+$('#l2ok').onclick = async () => {
+  try {
+    const r = await api('/api/admin/layer2/apply', {...L2LAST, approver: $('#l2who').value});
+    await l2load(r.event_id);   // (11.13. 다시 그리면서 결과 칸을 비워 '반영했어요'가 안 보이던 문제 → 다시 그린 뒤 표시)
+    $('#l2res').innerHTML = `<p class="ok">반영했어요 (#${r.seq}) — 주민 화면과 판정 API에 바로 적용돼요.</p>`;
+    $('#l2ok').disabled = true;
+  } catch (e) { $('#l2res').insertAdjacentHTML('beforeend', `<p class="bad">${esc(e.message)}</p>`); }
+};
+// 선포 자동 감지(11.12.) — 승인 대기함
+let WATCH = null;
+function wShow(d) {
+  WATCH = d;
+  const all = Object.entries({...(d.feeds || {}), ...(d.local_feeds || {})}), okN = all.filter(([, f]) => f.ok).length;
+  const fd = all.length ? `<details class="help"><summary>확인하는 곳 ${all.length}곳 — 정상 ${okN}곳${okN < all.length ? `, <span class="bad">오류 ${all.length - okN}곳</span>` : ''}</summary><div>${all.map(([u, f]) => `${f.ok ? `<span class="ok">정상</span> 글 ${f.items}건` : `<span class="bad">오류</span> ${esc((f.error || '').slice(0, 60))}`} · ${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60))}`).join('<br>')}</div></details>` : '';
+  tile('#sPend', `${d.pending}건`, d.pending ? 'hot' : ''); tile('#sLocal', `${d.local || 0}건`, d.local ? 'hot' : '');
+  $('#wmeta').innerHTML = `마지막 확인 ${esc((d.last_run || '없음').replace('T', ' ').slice(0, 16))} · ${d.interval_min ? `${d.interval_min}분마다 자동` : '자동 확인 꺼짐'}`;
+  const lab = {pending: '<span class="warn">승인 대기</span>', applied: '<span class="ok">반영됨</span>', new_event: '<span class="meta">새 재난 후보</span>', local: '<span class="warn">지자체 공고 확인</span>', dismissed: '<span class="meta">넘김</span>'};
+  const rows = d.items.filter(r => r.status !== 'dismissed').slice(0, 30).map(r => `<tr><td>${lab[r.status] || esc(r.status)}<br><span class="meta">${esc(r.pub || '')}</span></td>
+    <td>${/^https?:\/\//.test(r.link || '') ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.matches.map(m => `<div class="meta">→ ${esc(m.event)} · ${esc(m.data.date)} ${esc(m.data.type)} · ${esc(m.data.scope.map(x => x.sigungu_code).join(', '))} · ${esc(m.method)}${m.same_as ? ` · <span class="ok">이미 반영(${esc(m.same_as.id)})</span>` : ''}</div>`).join('')}</td>
+    <td>${r.status === 'pending' ? r.matches.filter(m => !m.same_as).map(m => `<button class="ghost" data-wrev="${esc(r.id)}|${esc(m.event_id)}">초안 검토</button>`).join(' ') + ` <button class="ghost" data-wdis="${esc(r.id)}">넘기기</button>` : r.status === 'new_event' ? `<span class="meta">등록된 재난과 안 맞음 — 필요하면 '새 재난 만들기'</span> <button class="ghost" data-wdis="${esc(r.id)}">넘기기</button>`
+      : r.status === 'local' ? `<span class="meta">원문을 열어 보고, 기한·대상이 바뀌었으면 '공고 읽기'로</span><br><button class="ghost" data-wdis="${esc(r.id)}" style="margin-top:6px">확인함</button>` : ''}</td></tr>`).join('');
+  $('#wres').innerHTML = fd + (rows ? `<table><tr><th style="width:16%">상태</th><th>글 제목 · AI 초안</th><th style="width:26%">할 일</th></tr>${rows}</table>` : '<p class="big">지금 확인할 글이 없어요.</p><p class="meta">새 선포 보도자료나 거제·통영 재난 관련 공고가 올라오면 여기에 나와요.</p>');
+  document.querySelectorAll('[data-wrev]').forEach(b => b.onclick = () => {
+    const [id, eid] = b.dataset.wrev.split('|'), r = WATCH.items.find(x => x.id === id);
+    $('#l2ev').value = eid; l2cur();
+    document.querySelector('.tabs2 [data-k="declaration"]').click();
+    $('#f_txt').value = r.text; $('#f_turl').value = r.link || '';
+    go('setup'); l2ai();
+  });
+  document.querySelectorAll('[data-wdis]').forEach(b => b.onclick = async () => {
+    try { await api('/api/admin/watch/dismiss', {id: b.dataset.wdis, approver: $('#l2who').value}); wShow(await api('/api/admin/watch')); } catch (e) { $('#wres').insertAdjacentHTML('afterbegin', `<p class="bad">${esc(e.message)}</p>`); }
+  });
+}
+$('#wrun').onclick = async () => { $('#wmeta').textContent = '확인 중…'; try { wShow(await api('/api/admin/watch/run', {})); } catch (e) { $('#wmeta').textContent = e.message; } };
+api('/api/admin/watch').then(wShow).catch(e => { $('#wmeta').textContent = e.message; });
+// 실사용 테스트 기록(11.17.)
+async function utLoad() {
+  const d = await api('/api/admin/ut'), t = d.totals;
+  tile('#sUt', `${t.testers}명`);
+  $('#utSum').innerHTML = `<div class="sum" style="margin:0">${[['참가자', t.testers + '명'], ['결과까지 본 사람', t.reached_result + '회'], ['결과까지 걸린 시간', t.median_sec != null ? t.median_sec + '초' : '-'], ['도움이 됐어요', `${t.helpful_yes} / ${t.helpful_yes + t.helpful_no}`]].map(([k, v]) => `<div class="tile" style="background:var(--bg)"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+    ${(t.by_age || []).length ? `<table style="margin-top:12px"><tr><th>연령대</th><th>참가자</th><th>결과까지 간 비율</th><th>걸린 시간(중앙값)</th><th>찾기 쉬웠어요</th></tr>${t.by_age.map(a => `<tr><td><b>${esc(a.age)}</b></td><td>${a.testers}명</td><td>${a.reach_rate}% (${a.reached}/${a.sessions})</td><td>${a.median_sec != null ? a.median_sec + '초' : '-'}</td><td>${a.easy_n ? `${a.easy_yes}/${a.easy_n}` : '-'}</td></tr>`).join('')}</table>` : ''}
+    <p class="meta">세션 ${t.sessions}개 · AI 칸 채우기 ${t.ai_ok}/${t.ai_used} 성공 · 간단 화면(B) ${t.by_ui.B} · 예전 화면(A) ${t.by_ui.A} · 결과까지 걸린 시간은 중앙값</p>`;
+  const rows = d.sessions; if (!rows.length) { $('#utTbl').innerHTML = '<div class="meta">아직 기록이 없어요.</div>'; return; }
+  const cols = ['참가자', '화면', '시작 시각', '시작 방법', '결과 봄', '결과까지(초)', '마지막 단계', 'AI 칸 채우기', '받을 수 있는 지원(건)', '조건 바꾸기', '본 메뉴', '질문 수', '도움이 됐나요', '지원 찾기 쉬웠나요', '안내를 믿을 수 있나요', '실제로 쓰겠나요'];
+  $('#utTbl').innerHTML = `<table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(c === '시작 시각' ? String(r[c] || '').slice(5, 16).replace('T', ' ') : r[c] ?? '')}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+async function utCsv(kind) {
+  const r = await fetch('/api/admin/ut.csv?kind=' + kind, {headers: {'X-Admin-Token': tok()}});
+  if (r.status === 401) { $('#tokBox').style.display = 'flex'; return; }
+  const b = await r.blob(), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = `사용기록_${kind === 'events' ? '누른순서' : '한사람한줄'}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('#utLoad').onclick = () => utLoad().catch(e => { $('#utSum').textContent = e.message; });
+api('/api/weather').then(d => { const n = (d.active || []).length; tile('#sWx', !d.available ? '연결 전' : n ? `발효 ${n}건` : '없음', !d.available ? '' : n ? 'hot' : 'calm'); $('#wxres').innerHTML = wxShow(d); }).catch(() => tile('#sWx', '-'));
+$('#utCsv').onclick = () => utCsv('sessions'); $('#utCsvE').onclick = () => utCsv('events');
+utLoad().catch(e => { $('#utSum').textContent = e.message; });
+api('/api/weather').then(d => { const n = (d.active || []).length; tile('#sWx', !d.available ? '연결 전' : n ? `발효 ${n}건` : '없음', !d.available ? '' : n ? 'hot' : 'calm'); $('#wxres').innerHTML = wxShow(d); }).catch(() => tile('#sWx', '-'));
+l2load().catch(e => { $('#l2cur').textContent = e.message; });
+status().catch(e => { $('#status').textContent = e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,1298 @@
+{
+  "_note": "규정·고시·공식 보도자료를 기준으로 사람이 작성한 기대 결과(검토 전 초안). 외부 검토(지자체·전문가) 후 'reviewed'로 바꿈",
+  "status": "draft",
+  "event": "EV-2026-08-GN-RAIN",
+  "scenarios": [
+    {
+      "id": "G01",
+      "desc": "통영 광도면 침수, 1차 선포 직후 — 특별재난 전용 지원은 아직 아님",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "include": {
+          "D02": "현재 확인 가능",
+          "S26": "조건 변경 시 재확인",
+          "S27": "조건 변경 시 재확인",
+          "S29": "조건 변경 시 재확인",
+          "S32": "조건 변경 시 재확인",
+          "S33": "조건 변경 시 재확인"
+        }
+      },
+      "basis": [
+        "행안부 8/21 우선 선포: 통영은 산양읍·봉평동만"
+      ]
+    },
+    {
+      "id": "G02",
+      "desc": "통영 광도면 침수, 통영 전역 확대 후 — 특별재난 지원 해당",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "S26": "현재 확인 가능",
+          "S27": "현재 확인 가능",
+          "S29": "현재 확인 가능",
+          "S32": "현재 확인 가능",
+          "S33": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "행안부 9/4 추가 선포: 통영시 전역"
+      ]
+    },
+    {
+      "id": "G03",
+      "desc": "통영 산양읍 침수, 1차 선포 범위 안",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "산양읍",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "include": {
+          "S26": "현재 확인 가능",
+          "S33": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "8/21 선포 범위: 산양읍"
+      ]
+    },
+    {
+      "id": "G04",
+      "desc": "통영 봉평동(행정동) 침수, 1차 선포 범위 안",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "봉평동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "include": {
+          "S26": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "8/21 선포 범위: 봉평동",
+        "통영시 행정구역: 봉평동 = 봉평·도남동 일원"
+      ]
+    },
+    {
+      "id": "G05",
+      "desc": "통영 무전동 침수, 1차 선포 범위 밖",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "무전동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "include": {
+          "S26": "조건 변경 시 재확인",
+          "D02": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "8/21 선포 범위 밖"
+      ]
+    },
+    {
+      "id": "G06",
+      "desc": "거제 고현동 침수, 1차 선포(거제 전역)",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "include": {
+          "S26": "현재 확인 가능",
+          "S33": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "8/21 선포: 거제시 전역"
+      ]
+    },
+    {
+      "id": "G07",
+      "desc": "대상 지역 밖(서울 종로구)",
+      "profile": {
+        "sigungu_code": "11110",
+        "emd": "청운효자동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "empty": true
+      },
+      "basis": [
+        "이번 재난 대상 시군은 거제·통영"
+      ]
+    },
+    {
+      "id": "D01",
+      "desc": "통영 피해 신고 기한 = 재난 종료(8/18)+10일",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-22",
+      "expect": {
+        "deadline": {
+          "D01": "2026-08-28"
+        }
+      },
+      "basis": [
+        "규정 제9조제2항"
+      ]
+    },
+    {
+      "id": "D02",
+      "desc": "거제, 연장 공고(8/25) 전에는 8/28",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-24",
+      "expect": {
+        "deadline": {
+          "D01": "2026-08-28"
+        }
+      },
+      "basis": [
+        "규정 제9조제2항"
+      ]
+    },
+    {
+      "id": "D03",
+      "desc": "거제, 연장 공고 후 9/4",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-08-26",
+      "expect": {
+        "deadline": {
+          "D01": "2026-09-04"
+        }
+      },
+      "basis": [
+        "거제시 신고기한 연장(8/25 보도), 규정 제9조제7항"
+      ]
+    },
+    {
+      "id": "H01",
+      "desc": "거제 침수 실거주 소유자 3인",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "household_size": 3
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D02": "현재 확인 가능",
+          "D05": "현재 확인 가능"
+        },
+        "cash": {
+          "D02": 3500000,
+          "D05": 210000
+        }
+      },
+      "basis": [
+        "침수 350만 원/세대",
+        "장기구호 1인 1일 1만 원 × 침수 7일"
+      ]
+    },
+    {
+      "id": "H02",
+      "desc": "거제 침수 세입자 — 침수 지원금은 세입자도 받음",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": false,
+          "is_tenant": true,
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D02": "현재 확인 가능"
+        },
+        "exclude": [
+          "D04",
+          "D02B"
+        ]
+      },
+      "basis": [
+        "별표1 세부기준(5): 실제 거주하는 소유자 또는 세입자"
+      ]
+    },
+    {
+      "id": "H03",
+      "desc": "거제 침수, 거주 여부 미입력 — 추가 확인",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {}
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D02": "추가 확인 필요"
+        }
+      },
+      "basis": [
+        "실거주 요건"
+      ]
+    },
+    {
+      "id": "H04",
+      "desc": "거제 침수, 미거주 소유자 — 침수 지원금 제외",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "D02"
+        ]
+      },
+      "basis": [
+        "실제 거주자 요건"
+      ]
+    },
+    {
+      "id": "H05",
+      "desc": "침수는 학자금 면제 대상 아님",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "has_high_schooler": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "D06"
+        ]
+      },
+      "basis": [
+        "별표1 비고2: 학자금은 반파·전파·유실 세대"
+      ]
+    },
+    {
+      "id": "H06",
+      "desc": "거제 전파 소유자 75㎡ — 복구비 지원 30%",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "floor_area_m2": 75
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D02B": "현재 확인 가능"
+        },
+        "exclude": [
+          "D02",
+          "D04"
+        ],
+        "cash": {
+          "D02B": 26100000
+        }
+      },
+      "basis": [
+        "국토부고시 66~82㎡ 전파 8,700만 원 × 지원 30%"
+      ]
+    },
+    {
+      "id": "H07",
+      "desc": "거제 반파 소유자 100㎡",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "반파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "floor_area_m2": 100
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "cash": {
+          "D02B": 17400000
+        }
+      },
+      "basis": [
+        "98~114㎡ 반파 5,800만 원 × 30%"
+      ]
+    },
+    {
+      "id": "H08",
+      "desc": "거제 전파 120㎡",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "floor_area_m2": 120
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "cash": {
+          "D02B": 39300000
+        }
+      },
+      "basis": [
+        "114㎡ 이상 전파 1억 3,100만 원 × 30%"
+      ]
+    },
+    {
+      "id": "H09",
+      "desc": "거제 전파 세입자 — 세입자 보조, 복구비 제외",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": false,
+          "is_tenant": true,
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D04": "현재 확인 가능"
+        },
+        "exclude": [
+          "D02B",
+          "D02"
+        ],
+        "cash": {
+          "D04": 6000000
+        }
+      },
+      "basis": [
+        "세입자 보조 600만 원(행안부고시)",
+        "복구비는 소유자"
+      ]
+    },
+    {
+      "id": "H10",
+      "desc": "반파 4인 장기구호 30일",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "반파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "household_size": 4
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "cash": {
+          "D05": 1200000
+        }
+      },
+      "basis": [
+        "장기구호 반파 30일"
+      ]
+    },
+    {
+      "id": "H11",
+      "desc": "유실 2인 장기구호 60일",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "유실",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "household_size": 2
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "cash": {
+          "D05": 1200000
+        }
+      },
+      "basis": [
+        "장기구호 전파·유실 60일"
+      ]
+    },
+    {
+      "id": "H12",
+      "desc": "전파 세대 고교생 2명, 수업료를 내는 학교 — 학자금 1학기 100만 원씩",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "has_high_schooler": true,
+          "high_schoolers": 2,
+          "hs_tuition_charged": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D06": "현재 확인 가능"
+        },
+        "cash": {
+          "D06": 2000000
+        }
+      },
+      "basis": [
+        "별표1 비고2, 행안부고시 1학기 100만 원",
+        "고교 무상교육 대상 학교는 수업료가 없어 금액 없음 → 수업료를 내는 학교로 입력"
+      ]
+    },
+    {
+      "id": "H13",
+      "desc": "전파 세입자 세대도 학자금 대상",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": false,
+          "is_tenant": true,
+          "is_resident": true,
+          "has_high_schooler": true,
+          "high_schoolers": 1
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D06": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "비고2: 세대(세입자를 포함한다)"
+      ]
+    },
+    {
+      "id": "B01",
+      "desc": "거제 소상공인 침수 — 경영안정 지원 300만 원",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D03": "현재 확인 가능"
+        },
+        "exclude": [
+          "D02",
+          "D05"
+        ],
+        "cash": {
+          "D03": 3000000
+        }
+      },
+      "basis": [
+        "중기부고시 업체당 300만 원"
+      ]
+    },
+    {
+      "id": "B02",
+      "desc": "사업장이지만 사업자 아님 — 소상공인 지원 제외",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "D03",
+          "G08D"
+        ]
+      },
+      "basis": [
+        "소상공인 요건"
+      ]
+    },
+    {
+      "id": "B03",
+      "desc": "통영 소상공인 10/20 — 부가세 납부 12/28까지 직권 연장",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": true
+        }
+      },
+      "as_of": "2026-10-20",
+      "expect": {
+        "include": {
+          "T02": "현재 확인 가능"
+        },
+        "deadline": {
+          "T02": "2026-12-28"
+        }
+      },
+      "basis": [
+        "국세청 10/5 보도참고자료"
+      ]
+    },
+    {
+      "id": "B04",
+      "desc": "거제 중소기업 법인 — 중간예납 11/2까지 직권 연장",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": true,
+          "is_sme_corp": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "T03": "현재 확인 가능"
+        },
+        "deadline": {
+          "T03": "2026-11-02"
+        }
+      },
+      "basis": [
+        "국세청 8/18 보도자료"
+      ]
+    },
+    {
+      "id": "B05",
+      "desc": "주택 피해자에게 사업자 세정지원 표시 안 함",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-10-20",
+      "expect": {
+        "exclude": [
+          "T02",
+          "T03",
+          "D03"
+        ]
+      },
+      "basis": [
+        "대상: 사업자"
+      ]
+    },
+    {
+      "id": "L01",
+      "desc": "통영 주민 민생회복지원금 1인 35만 원, 10/30 마감 — 11.21. 통영시 보도자료·조례로 원문 확인(이전: 원문 대조 전이라 추가 확인 필요)",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true,
+          "tongyeong_resident_0415": true,
+          "household_size": 2
+        }
+      },
+      "as_of": "2026-10-20",
+      "expect": {
+        "include": {
+          "L03": "현재 확인 가능"
+        },
+        "cash": {
+          "L03": 700000
+        },
+        "deadline": {
+          "L03": "2026-10-30"
+        }
+      },
+      "basis": ["통영시 보도자료(2026.8.14.) 「통영형 민생회복지원금 지급확정」, 「통영시 민생회복지원금 지원 조례」 제5조·제6조"]
+    },
+    {
+      "id": "L02",
+      "desc": "거제 주민에게 통영 지원 표시 안 함",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-10-20",
+      "expect": {
+        "exclude": [
+          "L03"
+        ]
+      },
+      "basis": [
+        "통영시 자체 지원"
+      ]
+    },
+    {
+      "id": "L03",
+      "desc": "거제 전파 소유자 — 거제시 재산세 감면 대상(실거주 여부 무관)",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "L01": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "거제시 지방세 감면(8/26 보도)",
+        "거제시 세무과 정답셋 검토 회신(2026.11.19.): 재산세는 매년 6.1. 기준 소유자에게 부과 — 세입자·실거주 요건 없음"
+      ]
+    },
+    {
+      "id": "L05",
+      "desc": "거제 전파, 직접 살지 않는 소유자 — 재산세 감면은 거주와 무관",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "L01": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "거제시 세무과 정답셋 검토 회신(2026.11.19.): 재산세는 매년 6.1. 기준 소유자에게 부과 — 세입자·실거주 요건 없음"
+      ]
+    },
+    {
+      "id": "L06",
+      "desc": "거제 전파 세입자 — 재산세 납세자가 아니므로 감면 안내 안 함",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": false,
+          "is_tenant": true,
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "L01"
+        ]
+      },
+      "basis": [
+        "거제시 세무과 정답셋 검토 회신(2026.11.19.): 재산세는 매년 6.1. 기준 소유자에게 부과 — 세입자·실거주 요건 없음"
+      ]
+    },
+    {
+      "id": "L07",
+      "desc": "거제 주택 침수 소유자 — 단순 침수는 재산세 감면 대상 아님(반파 이상만)",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "L01"
+        ]
+      },
+      "basis": [
+        "거제시 세무과 회신(2026.11.19.): 단순 침수만으로는 재산세 감면 없음 — 최소 반파·전파 피해, 피해 면적만큼 감면"
+      ]
+    },
+    {
+      "id": "P01",
+      "desc": "건보료 경감은 재난지원금 수급자 또는 소상공인 — 침수 실거주자 해당",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true,
+          "household_size": 2
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "S33": "현재 확인 가능"
+        },
+        "cash_total_confirmed": 3640000
+      },
+      "basis": [
+        "행안부 간접지원표 33번"
+      ]
+    },
+    {
+      "id": "C01",
+      "desc": "통영 광도면 주택 파손 — 재난지원금 대상 아님 → 건보료 경감 제외(목록에서도)",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "파손",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "S26": "현재 확인 가능"
+        },
+        "exclude": [
+          "S33",
+          "D02"
+        ]
+      },
+      "basis": [
+        "행안부 간접지원표 33번: 재난지원금 수급자·소상공인",
+        "별표 1: 주택 재난지원금은 전파·반파·유실·침수"
+      ]
+    },
+    {
+      "id": "C02",
+      "desc": "거제 사업장이지만 소상공인 아님 — 건보료 경감 제외",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "S33",
+          "D03"
+        ]
+      },
+      "basis": [
+        "행안부 간접지원표 33번"
+      ]
+    },
+    {
+      "id": "C03",
+      "desc": "통영 광도면 침수, 실거주 미입력 — 건보료 경감도 추가 확인",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {}
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D02": "추가 확인 필요",
+          "S33": "추가 확인 필요"
+        }
+      },
+      "basis": [
+        "재난지원금(D02) 수급 여부가 미확정이면 건보료 경감도 미확정"
+      ]
+    },
+    {
+      "id": "C04",
+      "desc": "거제 소상공인 침수 — 건보료 경감 해당",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "사업장",
+        "damage_type": "침수",
+        "extra": {
+          "is_business": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "S33": "현재 확인 가능"
+        }
+      },
+      "basis": [
+        "행안부 간접지원표 33번: 소상공인"
+      ]
+    },
+    {
+      "id": "R01",
+      "desc": "통영 광도면 침수 2인, 10/31 조회·피해 신고 안 함 — 재난지원금 합계 제외",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true,
+          "household_size": 2,
+          "reported": false
+        }
+      },
+      "as_of": "2026-10-31",
+      "expect": {
+        "include": {
+          "D02": "현재 확인 가능"
+        },
+        "cash_total_confirmed": 0
+      },
+      "basis": [
+        "규정 제9조: 재난 종료일부터 10일 이내 신고(8/28)"
+      ]
+    },
+    {
+      "id": "R02",
+      "desc": "통영 광도면 침수 2인, 10/31 조회·피해 신고 완료 — 합계 유지",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true,
+          "household_size": 2,
+          "reported": true
+        }
+      },
+      "as_of": "2026-10-31",
+      "expect": {
+        "cash_total_confirmed": 3640000
+      },
+      "basis": [
+        "침수 350만 원 + 장기구호 1만 원 × 2명 × 7일"
+      ]
+    },
+    {
+      "id": "H14",
+      "desc": "거제 전파 고교생 1명, 학교 미입력 — 학자금 면제는 안내하되 금액 합산 안 함",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "has_high_schooler": true,
+          "high_schoolers": 1
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "include": {
+          "D06": "현재 확인 가능"
+        },
+        "no_cash": [
+          "D06"
+        ]
+      },
+      "basis": [
+        "고교 무상교육 대상 학교는 수업료 없음"
+      ]
+    },
+    {
+      "id": "H15",
+      "desc": "거제 전파 고교생 1명, 무상교육 대상 학교 — 금액 없음",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "전파",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": true,
+          "has_high_schooler": true,
+          "high_schoolers": 1,
+          "hs_tuition_charged": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "no_cash": [
+          "D06"
+        ]
+      },
+      "basis": [
+        "고교 무상교육 대상 학교는 수업료 없음"
+      ]
+    },
+    {
+      "id": "D04",
+      "desc": "거제 연장 기한(9/4) — 거제시 공고(9.14. 새소식 '기존 피해신고 기간 8.19.~9.4.')로 공식 확인",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {}
+      },
+      "as_of": "2026-08-26",
+      "expect": {
+        "deadline": {
+          "D01": "2026-09-04"
+        },
+        "deadline_verified": {
+          "D01": true
+        }
+      },
+      "basis": [
+        "거제시 누리집 새소식 2026.9.14.(재난대응과)"
+      ]
+    },
+    {
+      "id": "D05",
+      "desc": "통영 무전동(9/4 추가 선포 지역) 신고 기한 — 8/28, 법령 기준",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "무전동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "deadline": {
+          "D01": "2026-08-28"
+        },
+        "deadline_verified": {
+          "D01": true
+        }
+      },
+      "basis": [
+        "규정 제9조: 재난 종료일(8/18)부터 10일",
+        "통영시 연장 공고는 확인 전(official_todo)"
+      ]
+    },
+    {
+      "id": "D06",
+      "desc": "거제 추가 신고 기간(9.14.~9.23.) 공고 후 — 신고 기한 9/23, 거제시 공고로 공식 확인",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-15",
+      "expect": {
+        "deadline": {
+          "D01": "2026-09-23"
+        },
+        "deadline_verified": {
+          "D01": true
+        }
+      },
+      "basis": [
+        "거제시 누리집 새소식 2026.9.14.·9.16.(재난대응과)"
+      ]
+    },
+    {
+      "id": "H16",
+      "desc": "통영 광도면 주택 소유자 미거주 — 유료방송 요금 감면도 제외(거주지 기준)",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_owner": true,
+          "is_tenant": false,
+          "is_resident": false
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "S29",
+          "S30",
+          "S32"
+        ]
+      },
+      "basis": [
+        "통신·유료방송·수신료 감면은 피해 주거지 기준"
+      ]
+    },
+    {
+      "id": "L04",
+      "desc": "통영 민생회복지원금 신청 기한(10/30)은 통영시 알림판·보도 기준 — 확정 표시 안 함",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "tongyeong_resident_0415": true
+        }
+      },
+      "as_of": "2026-10-20",
+      "expect": {
+        "deadline": {
+          "L03": "2026-10-30"
+        },
+        "deadline_verified": {
+          "L03": false
+        }
+      },
+      "basis": [
+        "events.json DL-TY-MINSAENG press_only"
+      ]
+    },
+    {
+      "id": "M01",
+      "desc": "통영 광도면 침수 실거주, 11/1 조회 — 이재민 의료급여 안내, 신청 기한 11/13",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-11-01",
+      "expect": {
+        "include": {
+          "L04": "현재 확인 가능"
+        },
+        "deadline": {
+          "L04": "2026-11-13"
+        },
+        "deadline_verified": {
+          "L04": true
+        }
+      },
+      "basis": [
+        "통영시 보도자료 2026.10.30.(생활복지과)"
+      ]
+    },
+    {
+      "id": "M02",
+      "desc": "통영 광도면 침수, 9/5 기준 — 10.30. 공지 전이라 의료급여 안내 안 함(과거 시점 결과 불변)",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-09-05",
+      "expect": {
+        "exclude": [
+          "L04"
+        ]
+      },
+      "basis": [
+        "공지일 2026.10.30."
+      ]
+    },
+    {
+      "id": "M03",
+      "desc": "거제 침수 — 통영시 의료급여 안내 안 함(거제 공지 미확인)",
+      "profile": {
+        "sigungu_code": "48310",
+        "emd": "고현동",
+        "target": "주택",
+        "damage_type": "침수",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-11-01",
+      "expect": {
+        "exclude": [
+          "L04"
+        ]
+      },
+      "basis": [
+        "거제시 누리집 공지 없음(11.1.)"
+      ]
+    },
+    {
+      "id": "M04",
+      "desc": "통영 주택 파손 — 재난지수 대상 피해 아님, 의료급여 안내 안 함",
+      "profile": {
+        "sigungu_code": "48220",
+        "emd": "광도면",
+        "target": "주택",
+        "damage_type": "파손",
+        "extra": {
+          "is_resident": true
+        }
+      },
+      "as_of": "2026-11-01",
+      "expect": {
+        "exclude": [
+          "L04"
+        ]
+      },
+      "basis": [
+        "소파는 지진 한정 — 재난지수 미산정"
+      ]
+    }
+  ]
+}

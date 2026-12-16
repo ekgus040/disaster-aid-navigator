@@ -1,0 +1,294 @@
+{
+ "_note": "2025년 7월 호우(경남) 시연 재난 정답셋 — 행안부 원문(선포 2건, 8.18. 지원 상향)으로 작성. 11.10.",
+ "status": "draft",
+ "event": "EV-2025-07-GN-RAIN",
+ "scenarios": [
+  {
+   "id": "R01",
+   "desc": "산청 산청읍 침수, 우선 선포 다음 날 — 특별재난 혜택 해당, 침수 700만 원",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "산청읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-07-23",
+   "expect": {
+    "include": {
+     "D02": "현재 확인 가능",
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    },
+    "cash": {
+     "D02": 7000000
+    },
+    "deadline": {
+     "D01": "2025-07-30"
+    },
+    "deadline_verified": {
+     "D01": false
+    }
+   },
+   "basis": [
+    "행안부 2025.7.22. 보도자료(우선 선포 6개 시·군, 경남 산청·합천)",
+    "행안부 2025.8.18. 보도자료 첨부 2~3쪽(전파 +6,000만, 침수 700만, 소상공인 1,000만)",
+    "자연재난 구호 및 복구 비용 부담기준 등에 관한 규정 제9조제2항(재난 종료 후 10일)"
+   ]
+  },
+  {
+   "id": "R02",
+   "desc": "진주(전역) 침수, 우선 선포 직후 — 진주는 아직 선포 전, 재난지원금은 선포와 관계없이 700만 원",
+   "profile": {
+    "sigungu_code": "48170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-07-23",
+   "expect": {
+    "include": {
+     "D02": "현재 확인 가능",
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    },
+    "cash": {
+     "D02": 7000000
+    }
+   },
+   "basis": [
+    "행안부 2025.7.22. 보도자료(우선 선포 6개 시·군, 경남 산청·합천)",
+    "행안부 2025.8.18. 보도자료 첨부 2~3쪽(전파 +6,000만, 침수 700만, 소상공인 1,000만)",
+    "행안부 8.6. 보도자료 본문: 재난지원금은 특별재난지역 선포 여부와 관계없이 동일"
+   ]
+  },
+  {
+   "id": "R03",
+   "desc": "진주(전역) 침수, 추가 선포 후 — 특별재난 혜택 해당",
+   "profile": {
+    "sigungu_code": "48170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R04",
+   "desc": "밀양 무안면 침수, 추가 선포 후 — 읍면 단위 선포 해당",
+   "profile": {
+    "sigungu_code": "48270",
+    "emd": "무안면",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R05",
+   "desc": "밀양 하남읍 침수, 추가 선포 후 — 무안면만 선포라 해당 없음",
+   "profile": {
+    "sigungu_code": "48270",
+    "emd": "하남읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R06",
+   "desc": "거창 남상면 침수, 추가 선포 후 — 해당",
+   "profile": {
+    "sigungu_code": "48880",
+    "emd": "남상면",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R07",
+   "desc": "거창 거창읍 침수, 추가 선포 후 — 남상·신원면만 선포라 해당 없음",
+   "profile": {
+    "sigungu_code": "48880",
+    "emd": "거창읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R08",
+   "desc": "하동 하동읍 침수, 우선 선포 직후 — 하동은 8.6. 추가 선포 전",
+   "profile": {
+    "sigungu_code": "48850",
+    "emd": "하동읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-07-23",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2025.7.22. 보도자료(우선 선포 6개 시·군, 경남 산청·합천)",
+    "행안부 2025.8.6. 보도자료 첨부 2쪽 표(추가 선포 지역)"
+   ]
+  },
+  {
+   "id": "R09",
+   "desc": "의령 의령읍 전파 70㎡ — 면적별 단가 30%(2,610만) + 추가 6,000만 원",
+   "profile": {
+    "sigungu_code": "48720",
+    "emd": "의령읍",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2025-08-07",
+   "expect": {
+    "cash": {
+     "D02B": 86100000
+    },
+    "exclude": [
+     "D02"
+    ]
+   },
+   "basis": [
+    "행안부 2025.8.18. 보도자료 첨부 2~3쪽(전파 +6,000만, 침수 700만, 소상공인 1,000만)",
+    "면적별 단가: 자연재난 복구비용 산정기준(지식베이스 D02B, 66~82㎡ 전파 8,700만 원 × 30%)"
+   ]
+  },
+  {
+   "id": "R10",
+   "desc": "산청 사업장 침수(소상공인) — 1,000만 원",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "산청읍",
+    "target": "사업장",
+    "damage_type": "침수",
+    "extra": {
+     "is_business": true
+    }
+   },
+   "as_of": "2025-07-23",
+   "expect": {
+    "cash": {
+     "D03": 10000000
+    }
+   },
+   "basis": [
+    "행안부 2025.8.18. 보도자료 첨부 2~3쪽(전파 +6,000만, 침수 700만, 소상공인 1,000만)"
+   ]
+  }
+ ]
+}

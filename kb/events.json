@@ -1,0 +1,2301 @@
+{
+  "_layer": "Layer 2 — 재난별 적용 정보",
+  "_note": "verification.status: verified(공식 원문 대조 완료) / press_only(언론 보도만) / todo(미확인). 서비스 노출은 verified만.",
+  "events": [
+    {
+      "id": "EV-2026-08-GN-RAIN",
+      "name": "2026년 8월 경남 집중호우 (거제·통영)",
+      "hazard": "호우",
+      "period": {
+        "start": "2026-08-15",
+        "end": "2026-08-18"
+      },
+      "areas": {
+        "48310": {
+          "sigungu": "거제시",
+          "emd": [
+            "일운면",
+            "동부면",
+            "남부면",
+            "거제면",
+            "둔덕면",
+            "사등면",
+            "연초면",
+            "하청면",
+            "장목면",
+            "장승포동",
+            "능포동",
+            "아주동",
+            "옥포1동",
+            "옥포2동",
+            "장평동",
+            "고현동",
+            "상문동",
+            "수양동"
+          ]
+        },
+        "48220": {
+          "sigungu": "통영시",
+          "emd": [
+            "산양읍",
+            "용남면",
+            "도산면",
+            "광도면",
+            "욕지면",
+            "한산면",
+            "사량면",
+            "도천동",
+            "명정동",
+            "중앙동",
+            "정량동",
+            "북신동",
+            "무전동",
+            "미수동",
+            "봉평동"
+          ]
+        }
+      },
+      "_areas_note": "읍면동 목록은 kb/admin_dong.json 출처(통영시·거제시 누리집 행정구역)의 행정동과 일치 — 변환표의 행정동이 모두 이 목록 안에 있음(10.31. 자동 대조)",
+      "declarations": [
+        {
+          "id": "DEC-1",
+          "date": "2026-08-21",
+          "type": "특별재난지역 우선 선포",
+          "scope": [
+            {
+              "sigungu_code": "48310",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48220",
+              "emd": [
+                "산양읍",
+                "봉평동"
+              ]
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「8.15.~18. 호우 피해 특별재난지역 우선 선포」",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=128944",
+                "date": "2026-08-21",
+                "official": true
+              }
+            ],
+            "criteria": "시·군·구 국고지원기준 피해액 2.5배 초과, 읍·면·동 1/4 초과 시 선포 대상",
+            "pre_survey": "2026-08-18~19 사전 피해조사"
+          }
+        },
+        {
+          "id": "DEC-2",
+          "date": "2026-09-04",
+          "type": "특별재난지역 추가 선포(확대)",
+          "scope": [
+            {
+              "sigungu_code": "48220",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「8.15.~18. 호우 피해 특별재난지역 추가 선포」(복구지원과)",
+                "date": "2026-09-04",
+                "official": true,
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=129296",
+                "note": "통영시 전역, 중앙합동조사 8.29.~9.4., 국고지원기준 피해액 41억 원의 2.5배(102.5억 원) 초과 — 11.1. 원문 확인"
+              }
+            ],
+            "criteria": "국고지원기준 피해액 41억 원의 2.5배(102.5억 원) 초과",
+            "joint_survey": "2026-08-29~09-04 중앙합동조사(10개 부처+민간)"
+          }
+        }
+      ],
+      "deadlines": [
+        {
+          "id": "DL-REPORT-DEFAULT",
+          "program_id": "D01",
+          "rule": "재난 종료일부터 10일 이내",
+          "date": "2026-08-28",
+          "applies_to": {
+            "sigungu_code": "*"
+          },
+          "verification": {
+            "status": "verified",
+            "basis": "자연재난 구호 및 복구 비용 부담기준 등에 관한 규정 제9조제2항(재난 종료일부터 10일 이내)",
+            "sources": [
+              {
+                "title": "국가법령정보 OPEN API(법제처)",
+                "date": "2026-10-07",
+                "official": true
+              },
+              {
+                "title": "통영시 보도자료 「통영시, 호우 피해 지금 바로 신고하세요!」(시민안전과 055-650-5952) — 사유시설 10일 이내, 읍·면·동 방문 또는 국민재난안전포털 온라인 신고",
+                "url": "https://www.tongyeong.go.kr/00852/00853/00859.web?gcode=9078&idx=662362&amode=view",
+                "date": "2026-08-20",
+                "official": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "DL-REPORT-GEOJE-EXT",
+          "program_id": "D01",
+          "rule": "거제시 사유재산 피해신고 기한 연장",
+          "date": "2026-09-04",
+          "announced": "2026-08-25",
+          "applies_to": {
+            "sigungu_code": "48310"
+          },
+          "supersedes": "DL-REPORT-DEFAULT",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "거제시 누리집 새소식 「8.15.~18. 사유재산 피해 신고 추가 접수 안내」 — 재난대응과 풍수해재난팀(055-639-3841)",
+                "url": "https://www.geoje.go.kr/board/list.geoje?boardId=BBS_0000008&menuCd=DOM_000008902001001001",
+                "date": "2026-09-14",
+                "official": true,
+                "note": "'기존 피해신고 기간(8.19.~9.4.)', 추가 신고 9.14.~9.23.(주말 제외), 면·동 주민센터 방문, 피해 입증자료 필수, 기존 피해조사 요령·지원기준 동일 적용, 재난지원금은 관련 절차 이후 지급될 수 있음 — 11.1. 원문 확인"
+              },
+              {
+                "title": "극한호우 거제시, 사유재산 피해 신고 내달 4일까지 연장",
+                "url": "https://supple.kr/news/cmt8czvkl007ymxdz6fspulnc",
+                "date": "2026-08-25"
+              },
+              {
+                "title": "거제시, 극한호우 재산 피해신고 연장 (경남일보) — 당초 8.28.에서 7일 연장, 상급기관 건의",
+                "url": "https://www.gnnews.co.kr/news/articleView.html?idxno=643974",
+                "date": "2026-08-25"
+              },
+              {
+                "title": "거제시, 「8.15.~18. 호우」사유재산 피해신고 기간 9월 4일까지 연장 (시사통영)",
+                "url": "http://www.sisaty.com/17766"
+              },
+              {
+                "title": "거제시, 8.15.~18. 호우 피해 재난지원금 158억원 추석 전 지급 (뉴스경남) — 신고 기한 8.28.→9.4. 연장 재확인",
+                "url": "https://www.newsgn.com/news/articleView.html?idxno=575419",
+                "date": "2026-09-21"
+              }
+            ],
+            "official_todo": "통영시 연장·추가 접수 — 11.1. 통영시 보도자료·고시공고 검색에서 공지 찾지 못함(시민안전과 회신으로 최종 확인)"
+          },
+          "legal_basis": "규정 제9조제7항 — 시장·군수·구청장이 시·도 재난안전대책본부장 승인을 받아 신고기간 연장"
+        },
+        {
+          "id": "DL-REPORT-GEOJE-SUPP",
+          "program_id": "D01",
+          "rule": "거제시 사유재산 피해 추가 신고(기존 신고기간 8.19.~9.4.에 신고하지 못한 시민, 9.14.~9.23.)",
+          "date": "2026-09-23",
+          "announced": "2026-09-14",
+          "applies_to": {
+            "sigungu_code": "48310"
+          },
+          "supersedes": "DL-REPORT-GEOJE-EXT",
+          "note": "거제 추가 신고 기간(9.14.~9.23., 주말 제외) — 기존 지원기준을 그대로 적용하고 재난지원금은 절차를 거쳐 지급될 수 있어요. 피해 당시 사진·동영상 등 입증자료가 꼭 필요해요",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "거제시 누리집 새소식 「8.15.~18. 사유재산 피해 신고 추가 접수 안내」 — 재난대응과 풍수해재난팀(055-639-3841)",
+                "url": "https://www.geoje.go.kr/board/list.geoje?boardId=BBS_0000008&menuCd=DOM_000008902001001001",
+                "date": "2026-09-14",
+                "official": true,
+                "note": "'기존 피해신고 기간(8.19.~9.4.)', 추가 신고 9.14.~9.23.(주말 제외), 면·동 주민센터 방문, 피해 입증자료 필수, 기존 피해조사 요령·지원기준 동일 적용, 재난지원금은 관련 절차 이후 지급될 수 있음 — 11.1. 원문 확인"
+              },
+              {
+                "title": "거제시 누리집 새소식 「(8.15.~18. 호우)사유재산 피해 소상공인 신고 추가 접수 안내」",
+                "url": "https://www.geoje.go.kr/board/list.geoje?boardId=BBS_0000008&menuCd=DOM_000008902001001001",
+                "date": "2026-09-16",
+                "official": true,
+                "note": "기존 신고기간(8.19.~9.4.)에 신고하지 못한 소상공인(소상공인정책자금 지원 제외 업종 포함), 9.14.~9.23."
+              },
+              {
+                "title": "거제시, '호우 피해 사유재산' 9월14~23일 추가 신고 가능 (거제저널)",
+                "url": "https://www.geojejournal.co.kr/news/articleView.html?idxno=207874",
+                "date": "2026-09-15"
+              },
+              {
+                "title": "거제시, 호우피해 사유재산 추가 신고접수 실시 (거제인터넷신문)",
+                "url": "https://www.gjn.kr/news/articleView.html?idxno=81729",
+                "date": "2026-09-16"
+              },
+              {
+                "title": "거제시, 호우 피해 사유재산 추가 신고 23일까지 접수 (새거제신문)",
+                "url": "https://www.saegeoje.com/news/articleView.html?idxno=308631"
+              }
+            ]
+          },
+          "_found": "10.31. 점검에서 확인 — 이전 지식베이스에 없던 기간"
+        },
+        {
+          "id": "DL-NTS-INCOMETAX-2025",
+          "program_id": "T01",
+          "rule": "'25년 귀속 종합소득세 확정신고 무납부 고지분 납부기한 직권 연장",
+          "original": "2026-08-31",
+          "date": "2026-11-02",
+          "applies_to": {
+            "sigungu_code": [
+              "48310",
+              "48220"
+            ]
+          },
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "거제시 누리집 새소식 「호우 피해 관련 세정지원 안내(부산지방국세청)」",
+                "url": "https://www.geoje.go.kr/board/list.geoje?boardId=BBS_0000008&menuCd=DOM_000008902001001001",
+                "date": "2026-08-27",
+                "official": true
+              },
+              {
+                "title": "부산지방국세청 호우피해지역 세정지원 안내(이미지)",
+                "url": "local:통영+거제호우피해납세자세정지원안내.png",
+                "official": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "DL-TY-MINSAENG",
+          "program_id": "L03",
+          "rule": "통영형 민생회복지원금 신청 기간 2026.8.31~10.30",
+          "date": "2026-10-30",
+          "applies_to": {
+            "sigungu_code": [
+              "48220"
+            ]
+          },
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "통영시 누리집 알림판",
+                "url": "https://www.tongyeong.go.kr/main.web",
+                "date": "2026-10-20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "DL-NTS-VAT-2026-2",
+          "program_id": "T02",
+          "rule": "부가세 예정신고·고지 납부기한 직권 연장(신고분 10.26, 고지분 11.2 → 12.28)",
+          "original": "2026-10-26",
+          "date": "2026-12-28",
+          "announced": "2026-10-05",
+          "applies_to": {
+            "sigungu_code": [
+              "48310",
+              "48220"
+            ]
+          },
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "국세청 2026.10.5 보도참고자료",
+                "official": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "DL-NTS-CORP-INTERIM",
+          "program_id": "T03",
+          "rule": "법인세 중간예납 납부기한 직권 연장 8월 말 → 11.2",
+          "original": "2026-08-31",
+          "date": "2026-11-02",
+          "announced": "2026-08-18",
+          "applies_to": {
+            "sigungu_code": [
+              "48310",
+              "48220"
+            ]
+          },
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "국세청 2026.8.18 보도자료",
+                "official": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "DL-TY-MEDAID",
+          "program_id": "L04",
+          "rule": "통영시 이재민 의료급여 집중 신청 기간 2026.11.2.~11.13.",
+          "date": "2026-11-13",
+          "announced": "2026-10-30",
+          "applies_to": {
+            "sigungu_code": [
+              "48220"
+            ]
+          },
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "통영시 보도자료 「통영시, 호우피해 이재민 위한 의료급여 지원」",
+                "url": "https://www.tongyeong.go.kr/00852/00853/00859.web?gcode=9078&idx=663793&amode=view",
+                "date": "2026-10-30",
+                "official": true
+              }
+            ]
+          }
+        }
+      ],
+      "program_overrides": [
+        {
+          "program_id": "G08D",
+          "detail": "중기부 재해대책심의위원회(9/28) 의결, 10/6 보도자료: 재해확인증 받은 거제·통영 소상공인 긴급경영안정자금 재해특례 — 한도 1억→3억, 금리 직접 2.0%→1.5%·대리 1.4%(보증료 포함), 기간 5년(거치2·상환3)→10년(거치5·상환5), 기존 수령 업체도 우대조건 전환, 기존 정책자금 만기연장·상환유예 최대 1년, 10월 셋째 주 시행. 문의 소상공인통합콜센터 1533-0100",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "중소벤처기업부 보도자료 「거제‧통영 특별재난지역 소상공인‧중소기업 정책자금 금리 낮추고 상환기간 늘린다」",
+                "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1071601&parentSeq=1071601",
+                "date": "2026-10-06",
+                "official": true,
+                "note": "보도시점 10.6(화) 조간, 9/28 2026년 제1차 재난대책심의위원회 의결. 담당 비상재난담당관·기업금융과·소상공인경영안정정책과"
+              },
+              {
+                "title": "거제·통영 피해기업 정책자금 금리 1.5%로…소상공인 한도 3억 (신아일보)",
+                "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5068607"
+              },
+              {
+                "title": "거제·통영 호우 피해 소상공인에 최대 3억…금리 1.5%로 인하 (세계일보)",
+                "url": "https://www.segye.com/newsView/20261005505021",
+                "date": "2026-10-05"
+              }
+            ]
+          },
+          "changes": {
+            "limit": [
+              100000000,
+              300000000
+            ],
+            "rate_direct": [
+              0.02,
+              0.015
+            ],
+            "rate_agency": [
+              null,
+              0.014
+            ],
+            "term_years": [
+              5,
+              10
+            ],
+            "grace_years": [
+              2,
+              5
+            ],
+            "effective": "2026-10 셋째 주"
+          },
+          "applies_if": "재해확인증 발급(지자체 피해 신고 후)",
+          "from": "2026-10-06"
+        },
+        {
+          "program_id": "G08C",
+          "detail": "중기부 9/28 의결: 재해확인증 받은 거제·통영 중소기업 긴급경영안정자금 금리 1.9%→1.5%, 최대 10억, 5년(거치2·상환3), 기존 정책자금 만기연장 최대 3년·상환유예 최대 6개월, 10/1부터 적용. 문의 정책자금 전담콜센터 1811-3655",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "중소벤처기업부 보도자료 「거제‧통영 특별재난지역 소상공인‧중소기업 정책자금 금리 낮추고 상환기간 늘린다」",
+                "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1071601&parentSeq=1071601",
+                "date": "2026-10-06",
+                "official": true,
+                "note": "보도시점 10.6(화) 조간, 9/28 2026년 제1차 재난대책심의위원회 의결. 담당 비상재난담당관·기업금융과·소상공인경영안정정책과"
+              },
+              {
+                "title": "거제·통영 피해기업 정책자금 금리 1.5%로…소상공인 한도 3억 (신아일보)",
+                "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5068607"
+              },
+              {
+                "title": "거제·통영 호우 피해 소상공인에 최대 3억…금리 1.5%로 인하 (세계일보)",
+                "url": "https://www.segye.com/newsView/20261005505021",
+                "date": "2026-10-05"
+              }
+            ]
+          },
+          "changes": {
+            "rate": [
+              0.019,
+              0.015
+            ],
+            "effective": "2026-10-01"
+          },
+          "applies_if": "재해확인증 발급(지자체 피해 신고 후)",
+          "from": "2026-10-06"
+        }
+      ],
+      "stats": {
+        "tongyeong_private_damage": "사유시설 3,386건(중앙·지방 합동조사 결과, 경남도민일보), 재난지원금 약 2,580건(주택침수 400·소상공인 610·농지 1,520·어업 50), 예비비 43.71억 — 기획서의 3,334건은 통영시 9.3. 잠정 집계(경남일보)라 기준일이 다름",
+        "source": {
+          "title": "통영시, 추석 전에 재난지원금 지급 (경남도민일보)",
+          "url": "https://www.idomin.com/news/articleView.html?idxno=2015644"
+        }
+      },
+      "rainfall": {
+        "거제": "956.1mm(시간당 최대 124.5mm)",
+        "통영": "766.9mm",
+        "source": "행안부 8/21 보도자료"
+      },
+      "contact": {
+        "agency": "행정안전부 복구지원과",
+        "phone": "044-205-5314"
+      },
+      "presets": [
+        {
+          "date": "2026-08-22",
+          "label": "8/22 · 1차 선포 직후"
+        },
+        {
+          "date": "2026-09-05",
+          "label": "9/5 · 통영 전역 확대 후"
+        }
+      ],
+      "presets_hint": "8/22를 고른 뒤 9/5로 바꿔 보면 통영 전역 확대 선포 때 무엇이 새로 생기는지 볼 수 있어요.",
+      "changes_from": "2026-08-22",
+      "extra_targets": [
+        {
+          "v": "농어업",
+          "label": "농업(작물·가축·시설)"
+        }
+      ],
+      "_extra_targets_note": "11.25. 실사용 60대 '직업(농사) 칸이 있어야' — 농업 지원(A01~A05, 평상시 지원율)과 행안부 8.21. 간접지원표의 농어업 항목(G08B·G12·G13)을 이 재난에서도 볼 수 있게"
+    },
+    {
+      "id": "EV-2025-07-GN-RAIN",
+      "name": "2025년 7월 집중호우 (경남 산청·합천 등)",
+      "demo": true,
+      "demo_note": "확장성 시연 — 지난 재난을 Layer 2(이 설정 한 블록)만 추가해 같은 엔진·같은 제도 지식베이스로 판정해요. 선포 지역·날짜와 당시 상향 지원(주택 침수 700만 원, 전파 추가 6,000만 원, 소상공인 1,000만 원)은 행정안전부 원문 기준이에요. 그 밖의 금액은 현행 고시 단가라 당시 지급액과 다를 수 있어요.",
+      "hazard": "호우",
+      "period": {
+        "start": "2025-07-16",
+        "end": "2025-07-20"
+      },
+      "areas": {
+        "48860": {
+          "sigungu": "산청군",
+          "emd": [
+            "산청읍",
+            "차황면",
+            "오부면",
+            "생초면",
+            "금서면",
+            "삼장면",
+            "시천면",
+            "단성면",
+            "신안면",
+            "생비량면",
+            "신등면"
+          ]
+        },
+        "48890": {
+          "sigungu": "합천군",
+          "emd": [
+            "합천읍",
+            "봉산면",
+            "묘산면",
+            "가야면",
+            "야로면",
+            "율곡면",
+            "초계면",
+            "쌍책면",
+            "덕곡면",
+            "청덕면",
+            "적중면",
+            "대양면",
+            "쌍백면",
+            "삼가면",
+            "가회면",
+            "대병면",
+            "용주면"
+          ]
+        },
+        "48720": {
+          "sigungu": "의령군",
+          "emd": [
+            "의령읍",
+            "가례면",
+            "칠곡면",
+            "대의면",
+            "화정면",
+            "용덕면",
+            "정곡면",
+            "지정면",
+            "낙서면",
+            "부림면",
+            "봉수면",
+            "궁류면",
+            "유곡면"
+          ]
+        },
+        "48850": {
+          "sigungu": "하동군",
+          "emd": [
+            "하동읍",
+            "화개면",
+            "악양면",
+            "적량면",
+            "횡천면",
+            "고전면",
+            "금남면",
+            "진교면",
+            "양보면",
+            "북천면",
+            "청암면",
+            "옥종면",
+            "금성면"
+          ]
+        },
+        "48880": {
+          "sigungu": "거창군",
+          "emd": [
+            "거창읍",
+            "주상면",
+            "웅양면",
+            "고제면",
+            "북상면",
+            "위천면",
+            "마리면",
+            "남상면",
+            "남하면",
+            "신원면",
+            "가조면",
+            "가북면"
+          ]
+        },
+        "48170": {
+          "sigungu": "진주시",
+          "emd": []
+        },
+        "48870": {
+          "sigungu": "함양군",
+          "emd": []
+        },
+        "48270": {
+          "sigungu": "밀양시",
+          "emd": [
+            "삼랑진읍",
+            "하남읍",
+            "부북면",
+            "상동면",
+            "산외면",
+            "산내면",
+            "단장면",
+            "상남면",
+            "초동면",
+            "무안면",
+            "청도면",
+            "내일동",
+            "내이동",
+            "교동",
+            "삼문동",
+            "가곡동"
+          ]
+        }
+      },
+      "_areas_note": "경남 선포 지역 8개 시·군 전부 수록(행안부 8.6. 첨부 표 기준). 진주·함양은 시·군 전역 선포라 읍·면·동을 고르지 않아도 돼요. 읍·면 목록은 시연용(공식 행정구역표 원문 대조 전)",
+      "declarations": [
+        {
+          "id": "DEC-1",
+          "date": "2025-07-22",
+          "type": "특별재난지역 우선 선포",
+          "scope": [
+            {
+              "sigungu_code": "48860",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48890",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "대통령실 강유정 대변인 서면 브리핑 — 7.22. 가평·서산·예산·담양·산청·합천 6개 시군 우선 선포(정책브리핑)",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148950860",
+                "date": "2025-07-22",
+                "official": true
+              },
+              {
+                "title": "행정안전부 보도자료 「7.16.~20. 호우 피해 6개 시·군 특별재난지역 우선 선포」(복구지원과)",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=119182",
+                "date": "2025-07-22",
+                "official": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "DEC-2",
+          "date": "2025-08-06",
+          "type": "특별재난지역 추가 선포(중앙합동조사 후)",
+          "scope": [
+            {
+              "sigungu_code": "48170",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48720",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48850",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48870",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48270",
+              "emd": [
+                "무안면"
+              ]
+            },
+            {
+              "sigungu_code": "48880",
+              "emd": [
+                "신원면",
+                "남상면"
+              ]
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "checked": "2026-11-10",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「7.16~20일 호우 피해 특별재난지역 추가 선포」(복구지원과, 2025.8.6.) 첨부 2쪽 표 — 경남: 진주시·의령군·하동군·함양군 / 밀양시 무안면, 거창군 남상면·신원면",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=119606",
+                "date": "2025-08-06",
+                "official": true
+              },
+              {
+                "title": "정책브리핑 「정부, 경기 포천 등 '호우 피해' 36곳 특별재난지역 추가 선포」 — 16개 시·군·구, 20개 읍·면·동",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148947220",
+                "date": "2025-08-07",
+                "official": true
+              }
+            ],
+            "note": "행안부 첨부 원문(문서뷰어) 표와 대조 완료(11.10.)"
+          }
+        }
+      ],
+      "deadlines": [
+        {
+          "id": "DL-REPORT-DEFAULT",
+          "program_id": "D01",
+          "rule": "재난 종료일부터 10일 이내",
+          "date": "2025-07-30",
+          "applies_to": {
+            "sigungu_code": "*"
+          },
+          "note": "규정상 기본 기한(경남도 사유시설 피해 입력 마감 7.30.과 같음, 보도) — 시·군별 연장 공고는 원문 확인 전",
+          "verification": {
+            "status": "todo",
+            "basis": "자연재난 구호 및 복구 비용 부담기준 등에 관한 규정 제9조제2항",
+            "sources": [
+              {
+                "title": "쿠키뉴스 — 경남도 피해조사 NDMS 등록 방침(공공시설 7.27., 사유시설 7.30.)",
+                "url": "https://www.kukinews.com/article/view/kuk202507220225",
+                "date": "2025-07-22",
+                "official": false
+              },
+              {
+                "title": "쿠키뉴스 — 합천군 사유시설 입력 7.30. 마무리, 소상공인 피해 신고 8.5.까지 연장",
+                "url": "https://www.kukinews.com/article/view/kuk202507290207",
+                "date": "2025-07-29",
+                "official": false
+              }
+            ]
+          }
+        }
+      ],
+      "program_overrides": [],
+      "exclude_programs": [
+        "T01"
+      ],
+      "_exclude_note": "T01(2025년 귀속 종소세 고지분 직권 연장)은 2026년 거제·통영 재난에만 해당하는 국세청 조치",
+      "presets": [
+        {
+          "date": "2025-07-23",
+          "label": "7/23 · 우선 선포 직후"
+        },
+        {
+          "date": "2025-08-07",
+          "label": "8/7 · 추가 선포 후"
+        }
+      ],
+      "presets_hint": "7/23을 고른 뒤 8/7로 바꿔 보면 진주·의령·하동·함양 전역과 밀양 무안면, 거창 신원·남상면 추가 선포 때 무엇이 새로 생기는지 볼 수 있어요.",
+      "changes_from": "2025-07-23",
+      "amount_overrides": {
+        "D02": {
+          "amount": 7000000,
+          "basis": "세대당 700만 원 — 기본 350만 원 + 추가 350만 원(도배·장판에 가전제품·가재도구 피해까지, 중대본 2025.8.17.)",
+          "verification": {
+            "status": "verified",
+            "checked": "2026-11-10",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「피해 회복과 방재성능 강화에 중점을 둔 7월 호우 피해 복구 본격화」(2025.8.18.) 첨부 2~3쪽 — 전파 기존 정부지원금(2천2백~3천9백5십만 원)에 6,000만 원 추가(풍수해보험 가입자 3,200만 원), 침수 350만→700만 원, 사업장 피해 소상공인 500만→1,000만 원",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=119854",
+                "date": "2025-08-18",
+                "official": true
+              }
+            ]
+          }
+        },
+        "D02B": {
+          "extra_by_damage": {
+            "전파": 60000000
+          },
+          "basis": "전파 추가 지원 6,000만 원(중대본 2025.8.17., 풍수해보험 가입자는 3,200만 원)",
+          "verification": {
+            "status": "verified",
+            "checked": "2026-11-10",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「피해 회복과 방재성능 강화에 중점을 둔 7월 호우 피해 복구 본격화」(2025.8.18.) 첨부 2~3쪽 — 전파 기존 정부지원금(2천2백~3천9백5십만 원)에 6,000만 원 추가(풍수해보험 가입자 3,200만 원), 침수 350만→700만 원, 사업장 피해 소상공인 500만→1,000만 원",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=119854",
+                "date": "2025-08-18",
+                "official": true
+              }
+            ],
+            "note": "반파 추가 지원은 원문에 없음 — 전파만 반영"
+          }
+        },
+        "D03": {
+          "amount": 10000000,
+          "skip_if_extra": [
+            "is_sme",
+            "is_sme_corp"
+          ],
+          "basis": "업체당 1,000만 원 — 사업장 피해 소상공인 지원 기존 500만 원에서 두 배(중대본 2025.8.17.)",
+          "verification": {
+            "status": "verified",
+            "checked": "2026-11-10",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「피해 회복과 방재성능 강화에 중점을 둔 7월 호우 피해 복구 본격화」(2025.8.18.) 첨부 2~3쪽 — 전파 기존 정부지원금(2천2백~3천9백5십만 원)에 6,000만 원 추가(풍수해보험 가입자 3,200만 원), 침수 350만→700만 원, 사업장 피해 소상공인 500만→1,000만 원",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=119854",
+                "date": "2025-08-18",
+                "official": true
+              }
+            ]
+          }
+        }
+      },
+      "samples": [
+        {
+          "label": "산청읍 · 주택 침수",
+          "sub": "7/23 우선 선포 직후",
+          "golden": "R01",
+          "body": {
+            "sigungu_code": "48860",
+            "emd": "산청읍",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2025-07-23"
+          }
+        },
+        {
+          "label": "진주시 · 주택 침수",
+          "sub": "7/23 — 진주는 8/6 추가 선포 전",
+          "golden": "R02",
+          "body": {
+            "sigungu_code": "48170",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2025-07-23"
+          }
+        },
+        {
+          "label": "같은 진주 집",
+          "sub": "8/7 추가 선포 뒤 — 새로 받는 지원",
+          "golden": "R03",
+          "body": {
+            "sigungu_code": "48170",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2025-08-07"
+          }
+        },
+        {
+          "label": "의령읍 · 주택 전파 70㎡",
+          "sub": "8/7 — 당시 상향 기준 반영",
+          "golden": "R09",
+          "body": {
+            "sigungu_code": "48720",
+            "emd": "의령읍",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3,
+              "floor_area_m2": 70
+            },
+            "as_of": "2025-08-07"
+          }
+        },
+        {
+          "label": "합천 율곡면 · 세입자 반파",
+          "sub": "8/7 — 세입자 보조 600만 원",
+          "body": {
+            "sigungu_code": "48890",
+            "emd": "율곡면",
+            "target": "주택",
+            "damage_type": "반파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": false,
+              "is_tenant": true,
+              "household_size": 1
+            },
+            "as_of": "2025-08-07"
+          }
+        },
+        {
+          "label": "산청읍 · 가게 침수",
+          "sub": "8/7 — 소상공인 1,000만 원(그때 상향)",
+          "body": {
+            "sigungu_code": "48860",
+            "emd": "산청읍",
+            "target": "사업장",
+            "damage_type": "침수",
+            "extra": {
+              "is_business": true,
+              "is_sme": false,
+              "is_sme_corp": false
+            },
+            "as_of": "2025-08-07"
+          }
+        }
+      ],
+      "demo_line": "지난 재난 시연 · 선포 지역·날짜와 당시 상향 금액은 원문 기준, 그 밖의 금액은 현행 단가예요",
+      "brief": {
+        "lines": [
+          "전국 피해액 1조 848억 원 · 사망·실종 24명 · 주택 4,927동 · 소상공인 5,480곳",
+          "그때 오른 지원: 주택 침수 350만→700만 원, 주택 전파 6,000만 원 추가, 소상공인 500만→1,000만 원"
+        ],
+        "verification": {
+          "status": "verified",
+          "checked": "2026-12-12",
+          "sources": [
+            {
+              "title": "정책브리핑(행정안전부) 「7월 호우 피해복구에 2조 7235억 원 투입…주민지원 대폭 강화」 — 7.16.~20. 집중호우 피해액 1조 848억 원 확정, 인명피해·사유시설 피해, 주민 지원 상향",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148947716",
+              "date": "2025-08-18",
+              "official": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "EV-2020-09-TYPHOON",
+      "name": "2020년 9월 태풍 마이삭·하이선 (경북 동해안·거제)",
+      "demo": true,
+      "demo_note": "확장성 시연 — 호우가 아닌 태풍도 Layer 2(이 설정 한 블록)만 추가해 같은 엔진·같은 제도 지식베이스로 판정해요. 선포 날짜는 행정안전부 원문 기준이고, 주택 침수 200만 원·전파 1,600만 원·반파 800만 원은 2020년 당시 기준을 반영했어요. 당시 단가를 확인하지 못한 지원(소상공인·세입자·장기구호비)은 금액에서 뺐어요. 경북 7개 시·군과 거제시만 수록했어요.",
+      "hazard": "태풍",
+      "period": {
+        "start": "2020-09-02",
+        "end": "2020-09-07"
+      },
+      "areas": {
+        "47940": {
+          "sigungu": "울릉군",
+          "emd": [
+            "울릉읍",
+            "서면",
+            "북면"
+          ]
+        },
+        "47770": {
+          "sigungu": "영덕군",
+          "emd": [
+            "영덕읍",
+            "강구면",
+            "남정면",
+            "달산면",
+            "지품면",
+            "축산면",
+            "영해면",
+            "병곡면",
+            "창수면"
+          ]
+        },
+        "47930": {
+          "sigungu": "울진군",
+          "emd": [
+            "울진읍",
+            "평해읍",
+            "북면",
+            "금강송면",
+            "근남면",
+            "매화면",
+            "기성면",
+            "온정면",
+            "죽변면",
+            "후포면"
+          ]
+        },
+        "47110": {
+          "sigungu": "포항시",
+          "emd": []
+        },
+        "47130": {
+          "sigungu": "경주시",
+          "emd": []
+        },
+        "47750": {
+          "sigungu": "청송군",
+          "emd": [
+            "청송읍",
+            "주왕산면",
+            "부남면",
+            "현동면",
+            "현서면",
+            "안덕면",
+            "파천면",
+            "진보면"
+          ]
+        },
+        "47760": {
+          "sigungu": "영양군",
+          "emd": [
+            "영양읍",
+            "입암면",
+            "청기면",
+            "일월면",
+            "수비면",
+            "석보면"
+          ]
+        },
+        "48310": {
+          "sigungu": "거제시",
+          "emd": [
+            "일운면",
+            "동부면",
+            "남부면",
+            "거제면",
+            "둔덕면",
+            "사등면",
+            "연초면",
+            "하청면",
+            "장목면",
+            "장승포동",
+            "능포동",
+            "아주동",
+            "옥포1동",
+            "옥포2동",
+            "장평동",
+            "고현동",
+            "상문동",
+            "수양동"
+          ]
+        }
+      },
+      "_areas_note": "포항·경주는 시 전역 선포라 읍·면·동을 고르지 않아도 돼요. 경북 읍·면 목록은 시연용(공식 행정구역표 대조 전), 거제는 운영 재난과 같은 행정동 목록",
+      "declarations": [
+        {
+          "id": "DEC-1",
+          "date": "2020-09-15",
+          "type": "특별재난지역 우선 선포(긴급 사전피해조사 후)",
+          "scope": [
+            {
+              "sigungu_code": "47940",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47770",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47930",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「태풍 마이삭·하이선 피해복구비 확정·지원」(2020.9.29.) 첨부 — 특별재난지역 2차례 선포(1차 9.15. 5개 시·군 / 2차 9.23. 5개 시·군·19개 읍·면·동), 선포 현황 지도",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=80263",
+                "date": "2020-09-29",
+                "official": true
+              },
+              {
+                "title": "경북매일 「울릉·울진·영덕군 3곳부터 응급 복구」 — 강원 삼척·양양과 함께 5개 시·군, 9.9.~11. 긴급 사전피해조사",
+                "url": "https://kbmaeil.com/article/202009150288063",
+                "date": "2020-09-15",
+                "official": false
+              },
+              {
+                "title": "메트로신문 — 청와대 부대변인 브리핑(9.15. 5개 지자체 선포 재가)",
+                "url": "https://www.metroseoul.co.kr/article/20200915500220",
+                "date": "2020-09-15",
+                "official": false
+              },
+              {
+                "title": "경향신문(레이디경향) — 삼척·양양, 영덕·울진·울릉 5개 지자체 특별재난지역 선포",
+                "url": "https://lady.khan.co.kr/issue/article/202009201055001",
+                "date": "2020-09-20",
+                "official": false
+              }
+            ],
+            "checked": "2026-11-10",
+            "note": "날짜·선포 단위 수(5개 시·군 / 5개 시·군·19개 읍·면·동)·지도는 행안부 원문, 읍·면·동 이름 목록은 청와대 브리핑 인용 보도 3곳 — 행안부 2차 첨부(hwp)는 문서뷰어가 열리지 않아 이름 대조 못 함"
+          }
+        },
+        {
+          "id": "DEC-2",
+          "date": "2020-09-23",
+          "type": "특별재난지역 2차 선포(5개 시·군, 19개 읍·면·동)",
+          "scope": [
+            {
+              "sigungu_code": "47110",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47130",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47750",
+              "emd": [
+                "청송읍",
+                "주왕산면",
+                "부남면",
+                "파천면"
+              ]
+            },
+            {
+              "sigungu_code": "47760",
+              "emd": [
+                "영양읍",
+                "일월면",
+                "수비면"
+              ]
+            },
+            {
+              "sigungu_code": "48310",
+              "emd": [
+                "동부면",
+                "장평동"
+              ]
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「태풍 마이삭·하이선 피해복구비 확정·지원」(2020.9.29.) 첨부 — 특별재난지역 2차례 선포(1차 9.15. 5개 시·군 / 2차 9.23. 5개 시·군·19개 읍·면·동), 선포 현황 지도",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=80263",
+                "date": "2020-09-29",
+                "official": true
+              },
+              {
+                "title": "행정안전부 보도자료 「태풍 마이삭·하이선 관련 특별재난지역 선포(2차)」(2020.9.24.) — 9.23. 강원 고성군·경북 경주시 등 5개 시·군, 부산 기장읍·강원 속초 대포동 등 19개 읍·면·동",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=80111",
+                "date": "2020-09-24",
+                "official": true
+              },
+              {
+                "title": "메트로신문 「문 대통령, 기초지자체 5곳·읍면동 19곳 특별재난지역 선포」 — 청와대 대변인 브리핑, 읍면동 19곳 목록(거제 동부면·장평동 포함)",
+                "url": "https://www.metroseoul.co.kr/article/20200923500461",
+                "date": "2020-09-23",
+                "official": false
+              },
+              {
+                "title": "경북매일 「포항·경주·청송·영양 특별재난지역에 추가」 — 청송 4개·영양 3개 읍면과 읍면별 피해액",
+                "url": "https://kbmaeil.com/article/202009230288721",
+                "date": "2020-09-23",
+                "official": false
+              },
+              {
+                "title": "뉴스토마토 — 임세은 청와대 부대변인 브리핑 전문 인용(5개 시군·9개 시군 관할 19개 읍면동, 거제 동부면·장평동)",
+                "url": "https://newstomato.com/ReadNews.aspx?no=997844",
+                "date": "2020-09-23",
+                "official": false
+              }
+            ],
+            "note": "날짜·선포 단위 수(5개 시·군 / 5개 시·군·19개 읍·면·동)·지도는 행안부 원문, 읍·면·동 이름 목록은 청와대 브리핑 인용 보도 3곳 — 행안부 2차 첨부(hwp)는 문서뷰어가 열리지 않아 이름 대조 못 함",
+            "checked": "2026-11-10"
+          }
+        }
+      ],
+      "deadlines": [
+        {
+          "id": "DL-REPORT-DEFAULT",
+          "program_id": "D01",
+          "rule": "재난 종료일부터 10일 이내",
+          "date": "2020-09-17",
+          "applies_to": {
+            "sigungu_code": "*"
+          },
+          "note": "규정상 기본 기한(하이선 종료 9.7. 기준) — 시·군별 연장 공고는 원문 확인 전",
+          "verification": {
+            "status": "todo",
+            "basis": "자연재난 구호 및 복구 비용 부담기준 등에 관한 규정 제9조제2항",
+            "sources": [
+              {
+                "title": "경북매일 「“특별재난지역 되도록” 태풍 피해 접수」 — 두 태풍 묶어 조사, 도내 23개 시·군 16일까지 접수",
+                "url": "https://kbmaeil.com/article/202009080287540",
+                "date": "2020-09-08",
+                "official": false
+              }
+            ]
+          }
+        }
+      ],
+      "program_overrides": [],
+      "exclude_programs": [
+        "T01",
+        "T02",
+        "T03",
+        "L01",
+        "L02"
+      ],
+      "_exclude_note": "2026년 거제·통영 호우에만 해당하는 조치 — 국세청 직권 연장(T01~T03), 거제시 2026년분 재산세·자동차세 감면(L01·L02)",
+      "presets": [
+        {
+          "date": "2020-09-14",
+          "label": "9/14 · 선포 전"
+        },
+        {
+          "date": "2020-09-16",
+          "label": "9/16 · 우선 선포 후"
+        },
+        {
+          "date": "2020-09-24",
+          "label": "9/24 · 2차 선포 후"
+        }
+      ],
+      "presets_hint": "같은 주소로 9/14 → 9/16 → 9/24를 차례로 보면, 울릉·영덕·울진은 우선 선포 때, 포항·경주와 청송·영양 일부 읍면, 거제 동부면·장평동은 2차 선포 때 지원이 늘어나요. 결과 화면의 '선포 단계별 비교'에서 한 번에 볼 수 있어요.",
+      "changes_from": "2020-09-14",
+      "amount_overrides": {
+        "D02": {
+          "amount": 2000000,
+          "basis": "세대당 200만 원 — 2020년 8월 상향 기준(100만→200만 원)",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "정책브리핑(KTV) — 중대본 재난지원금 기준 상향: 사망·실종 2천만 원, 주택 전파 1,600만 원, 침수 200만 원",
+                "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148876074",
+                "date": "2020-08-12",
+                "official": true
+              }
+            ]
+          }
+        },
+        "D02B": {
+          "by_damage": {
+            "전파": 16000000,
+            "유실": 16000000,
+            "반파": 8000000
+          },
+          "basis": "2020년 기준 정액 — 전파·유실 1,600만 원, 반파 800만 원(면적 무관)",
+          "basis_missing": "당시 기준 미확인",
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "정책브리핑(KTV) — 주택 전파 1,300만→1,600만 원",
+                "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148876074",
+                "date": "2020-08-12",
+                "official": true
+              },
+              {
+                "title": "주간경향 — 전파 1,600만·반파 800만·침수 200만 원으로 상향(25년 만)",
+                "url": "https://weekly.khan.co.kr/article/202008211522151",
+                "date": "2020-08-21",
+                "official": false
+              },
+              {
+                "title": "뉴시스 — 전파 일률 1,600만 원 → 2022년 면적별 2,000만~3,600만 원으로 개편",
+                "url": "https://www.newsis.com/view/NISX20221021_0002056857",
+                "date": "2022-10-21",
+                "official": false
+              }
+            ],
+            "note": "전파 1,600만 원은 정책브리핑 원문, 반파 800만 원은 보도 2곳(주간경향·뉴시스가 인용한 행안부 자료)"
+          }
+        },
+        "D03": {
+          "amount": null,
+          "basis": "당시 기준 미확인 — 소상공인 국비 재난지원금(현행 300만 원)은 2022년 이후 기준이라 금액에서 뺐어요",
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "더불어민주당 포항 태풍 복구비 현실화(2022) — '지원근거가 없었던 상가에 200만 원 신규 지급' 주장",
+                "url": "https://www.wikitree.co.kr/articles/789378",
+                "date": "2022-09",
+                "official": false
+              }
+            ]
+          }
+        },
+        "D04": {
+          "amount": null,
+          "basis": "당시 단가 미확인 — 현행 단가(600만 원)는 2020년과 다를 수 있어 금액에서 뺐어요",
+          "verification": {
+            "status": "todo"
+          }
+        },
+        "D05": {
+          "amount": null,
+          "basis": "당시 단가 미확인 — 현행 단가는 2020년과 다를 수 있어 금액에서 뺐어요",
+          "verification": {
+            "status": "todo"
+          }
+        }
+      },
+      "samples": [
+        {
+          "label": "울릉읍 · 주택 침수",
+          "sub": "9/14 선포 전",
+          "golden": "T01",
+          "body": {
+            "sigungu_code": "47940",
+            "emd": "울릉읍",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2020-09-14"
+          }
+        },
+        {
+          "label": "같은 울릉 집",
+          "sub": "9/16 우선 선포 뒤 — 새로 받는 지원",
+          "golden": "T02",
+          "body": {
+            "sigungu_code": "47940",
+            "emd": "울릉읍",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2020-09-16"
+          }
+        },
+        {
+          "label": "거제 장평동 · 주택 침수",
+          "sub": "9/24 2차 선포 뒤 — 2020년 단가",
+          "golden": "T07",
+          "body": {
+            "sigungu_code": "48310",
+            "emd": "장평동",
+            "target": "주택",
+            "damage_type": "침수",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3
+            },
+            "as_of": "2020-09-24"
+          }
+        },
+        {
+          "label": "영덕읍 · 주택 전파",
+          "sub": "9/16 — 2020년 정액 1,600만 원",
+          "body": {
+            "sigungu_code": "47770",
+            "emd": "영덕읍",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 2,
+              "floor_area_m2": 70
+            },
+            "as_of": "2020-09-16"
+          }
+        },
+        {
+          "label": "포항 · 세입자 반파",
+          "sub": "9/24 — 그때 단가를 못 찾은 지원은 금액을 비워 둬요",
+          "body": {
+            "sigungu_code": "47110",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "반파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": false,
+              "is_tenant": true,
+              "household_size": 2
+            },
+            "as_of": "2020-09-24"
+          }
+        }
+      ],
+      "demo_line": "지난 재난 시연 · 선포 날짜와 주택 피해 금액은 2020년 원문 기준, 당시 단가를 못 찾은 지원은 금액에서 뺐어요",
+      "brief": {
+        "lines": [
+          "전국 17개 시·도 복구비 6,063억 원 · 특별재난지역 두 차례(9.15. 5개 시·군, 9.23. 5개 시·군·19개 읍·면·동)",
+          "그때 지원 기준: 주택 침수 200만 원, 주택 전파 1,600만 원(2020.8. 상향) — 지금 기준보다 낮아요"
+        ],
+        "verification": {
+          "status": "verified",
+          "checked": "2026-12-12",
+          "sources": [
+            {
+              "title": "행정안전부 보도자료 「태풍 마이삭(제9호), 하이선(제10호) 피해복구비 확정 및 지원」 — 전국 17개 시·도 복구비 6,063억 원, 특별재난지역 2차례 선포",
+              "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=80263",
+              "date": "2020-09-29",
+              "official": true
+            },
+            {
+              "title": "정책브리핑(KTV) — 중대본 재난지원금 기준 상향: 주택 전파 1,600만 원, 침수 200만 원",
+              "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148876074",
+              "date": "2020-08-12",
+              "official": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "EV-2025-03-YN-FIRE",
+      "name": "2025년 3월 영남 대형산불 (경북·경남·울산)",
+      "demo": true,
+      "crisis": "사회재난",
+      "hazard": "산불",
+      "zone_required": true,
+      "_crisis_note": "사회재난(11.11. 확장성). 생활안정지원은 특별재난지역 선포 때만(운영지침 제2조) → zone_required. 주거비·세입자·교육비는 사회재난 단가 고시가 자연재난 기준과 같아 Layer 1을 그대로 쓰고(share_programs), 그 밖의 지원은 2025년 산불 당시 발표로 적용 근거를 둠",
+      "demo_note": "확장성 시연 — 호우·태풍 같은 자연재난이 아닌 사회재난(산불)도 같은 엔진으로 판정해요. 사회재난 지원은 특별재난지역으로 선포돼야 시작되고, 주거비·세입자·교육비는 사회재난 단가 고시가 자연재난과 같아 지식베이스를 그대로 썼어요. 농업 지원은 평상시 지원율(농식품부 원문)에 2025.5.2. 상향분을 보도 기준으로 덧붙였어요. 선포 날짜는 행정안전부 원문 기준이고, 상향 기준·경북 신고 기한 연장은 보도 기준이에요.",
+      "period": {
+        "start": "2025-03-21",
+        "end": "2025-03-30"
+      },
+      "damage_types": [
+        "전파",
+        "반파"
+      ],
+      "areas": {
+        "48860": {
+          "sigungu": "산청군",
+          "emd": []
+        },
+        "48850": {
+          "sigungu": "하동군",
+          "emd": []
+        },
+        "31710": {
+          "sigungu": "울주군",
+          "emd": []
+        },
+        "47730": {
+          "sigungu": "의성군",
+          "emd": []
+        },
+        "47170": {
+          "sigungu": "안동시",
+          "emd": []
+        },
+        "47750": {
+          "sigungu": "청송군",
+          "emd": []
+        },
+        "47760": {
+          "sigungu": "영양군",
+          "emd": []
+        },
+        "47770": {
+          "sigungu": "영덕군",
+          "emd": []
+        }
+      },
+      "_areas_note": "선포가 시·군 전역 단위라 읍·면·동 목록은 비워 둠",
+      "declarations": [
+        {
+          "id": "DEC-1",
+          "date": "2025-03-22",
+          "type": "특별재난지역 선포",
+          "scope": [
+            {
+              "sigungu_code": "48860",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「산불 피해 관련, 경남 산청군 특별재난지역 선포」(2025.3.22., 복구지원과)",
+                "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156680271",
+                "date": "2025-03-22",
+                "official": true
+              },
+              {
+                "title": "정부, 경남 산청군 특별재난지역 선포(3.22.) — 이어 울주·의성·하동(3.24.) 추가 (뉴데일리 2025.3.27.)",
+                "url": "https://biz.newdaily.co.kr/site/data/html/2025/03/27/2025032700395.amp.html",
+                "date": "2025-03-27",
+                "official": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "DEC-2",
+          "date": "2025-03-24",
+          "type": "특별재난지역 추가 선포",
+          "scope": [
+            {
+              "sigungu_code": "31710",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47730",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "48850",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「울산·경북·경남 산불 피해 관련, 특별재난지역 추가 선포」(2025.3.24., 복구지원과) — 울주군·의성군·하동군",
+                "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156680477",
+                "date": "2025-03-24",
+                "official": true
+              },
+              {
+                "title": "행정안전부, 울산·경북·경남 산불 피해 관련 특별재난지역 추가 선포 — 울주군·의성군·하동군 (뉴스서울 2025.3.24.)",
+                "url": "https://newsseoul.co.kr/news/view/1065609617226471",
+                "date": "2025-03-24",
+                "official": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "DEC-3",
+          "date": "2025-03-27",
+          "type": "특별재난지역 추가 선포(경북 4곳)",
+          "scope": [
+            {
+              "sigungu_code": "47170",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47750",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47760",
+              "emd": "*"
+            },
+            {
+              "sigungu_code": "47770",
+              "emd": "*"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부 보도자료 「경북 안동·청송·영양·영덕 산불 피해 관련, 특별재난지역 추가 선포」(2025.3.27., 복구지원과)",
+                "url": "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=116642",
+                "date": "2025-03-27",
+                "official": true
+              },
+              {
+                "title": "행정안전부, 경북 안동·청송·영양·영덕 산불 피해 관련 특별재난지역 추가 선포 (뉴스서울 2025.3.27.)",
+                "url": "https://newsseoul.co.kr/news/view/1065607816801919",
+                "date": "2025-03-27",
+                "official": false
+              }
+            ]
+          }
+        }
+      ],
+      "deadlines": [
+        {
+          "id": "DL-FIRE-GB-REPORT",
+          "program_id": "D01",
+          "date": "2025-04-15",
+          "announced": "2025-04-10",
+          "applies_to": {
+            "sigungu_code": [
+              "47170",
+              "47730",
+              "47750",
+              "47760",
+              "47770"
+            ]
+          },
+          "note": "경북 5개 시·군 사유시설 피해 신고 4.15.까지 연장 — 처음 기한과 경남·울산 기한은 시·군 공고 확인",
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "경북 산불 피해규모 1조4300억 — 사유시설 신고 15일까지 연장 (경북매일 2025.4.10.)",
+                "url": "https://kbmaeil.com/article/202504101173504",
+                "date": "2025-04-10",
+                "official": false
+              }
+            ],
+            "basis": "사회재난 구호 및 복구 비용 부담기준 등에 관한 규정 제5조(신고를 받아 지원, 신고기간 연장)"
+          }
+        },
+        {
+          "id": "DL-FIRE-SPECIAL-ACT",
+          "program_id": "F01",
+          "date": "2027-01-28",
+          "announced": "2026-01-28",
+          "applies_to": {
+            "sigungu_code": [
+              "48860",
+              "31710",
+              "47730",
+              "48850",
+              "47170",
+              "47750",
+              "47760",
+              "47770"
+            ]
+          },
+          "note": "시행령 제12조⑪ — 2027.1.28.까지, 국외 거주 등 특별한 사유는 사유 해소 뒤 6개월 이내",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "「경북ㆍ경남ㆍ울산 초대형산불 피해구제 및 지원 등을 위한 특별법 시행령」 제12조(신청서·서류) ⑪(신청은 2027년 1월 28일까지, 국외 거주 등은 사유 해소 뒤 6개월) — 대통령령 제36587호(2026.8.18.) 현행",
+                "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288851",
+                "date": "2026-11-21",
+                "official": true
+              }
+            ]
+          }
+        }
+      ],
+      "share_programs": {
+        "D01": {
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-16호 사회재난 운영지침 제2조 — 특별재난지역으로 선포된 사회재난에 적용",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162621323",
+                "date": "2026-11-10",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "D02B": {
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-18호 「사회재난 생활안정지원 항목별 단가」 — 주거비는 자연재난 복구비용 산정기준, 세입자 600만 원·교육비 100만 원",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162637617",
+                "date": "2026-11-10",
+                "official": true
+              }
+            ]
+          }
+        },
+        "D04": {
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-18호 「사회재난 생활안정지원 항목별 단가」 — 주거비는 자연재난 복구비용 산정기준, 세입자 600만 원·교육비 100만 원",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162637617",
+                "date": "2026-11-10",
+                "official": true
+              }
+            ]
+          }
+        },
+        "D06": {
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-18호 「사회재난 생활안정지원 항목별 단가」 — 주거비는 자연재난 복구비용 산정기준, 세입자 600만 원·교육비 100만 원",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162637617",
+                "date": "2026-11-10",
+                "official": true
+              }
+            ]
+          }
+        },
+        "D07": {
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "D03": {
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "N01": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "보건복지부 보도자료 「울산-경북-경남지역 산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 특별재난지역 건강보험료 50% 범위 3개월 경감(인적·물적 동시 피해 6개월), 국민연금 납부예외 최대 1년, 긴급복지 기준 유연 적용, 부상자·유가족·이재민 심리상담",
+                "url": "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1485100&mid=a10503010100",
+                "date": "2025-03-26",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(보건복지부) 「산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 같은 내용 카드뉴스(3.27. 추가 선포 뒤)",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148941083",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "G01": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "정책브리핑(국토교통부) 「산불 피해 이재민에 '긴급지원주택' 제공…최초 2년 무상 거주」 — 공공임대주택 즉시 제공, 입주 희망 이재민은 해당 지자체에 신청",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148941143",
+                "date": "2025-03-31",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "G03": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "정책브리핑(국세청) 「대형 산불로 인한 특별재난지역에 대한 세정지원 실시」 — 납부기한 최대 2년 연장, 압류·매각 유예(산청·하동·의성·울주)",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148941024",
+                "date": "2025-03-27",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(국세청) 「종합소득세 납부기한 직권연장」 — 산불 특별재난지역 8곳(산청·하동·의성·안동·청송·영양·영덕·울주) 납세자 9.1.까지",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148943151",
+                "date": "2025-05-14",
+                "official": true
+              },
+              {
+                "title": "국세청, 산불 피해 지역 국세 납부 연장·세무조사 연기 (뉴시스 2025.3.26.)",
+                "url": "https://www.newsis.com/view/NISX20250326_0003114158",
+                "date": "2025-03-26",
+                "official": false
+              }
+            ]
+          }
+        },
+        "G04": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "정책브리핑(행정안전부) 「산불 피해 지역·주민에 지방세 감면 등 재정·세제 적극 지원」 — 특별재난지역 피해 주민 지방세 추가 감면, 법인지방소득세 직권 3개월 연장",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148941075",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "행안부, 산불 피해 지역 지방재정·세제 지원 — 지방세 기한 연장·징수 유예 (뉴스서울 2025.3.27.)",
+                "url": "https://newsseoul.co.kr/news/view/1065607816064600",
+                "date": "2025-03-27",
+                "official": false
+              }
+            ]
+          }
+        },
+        "G07": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "보건복지부 보도자료 「울산-경북-경남지역 산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 특별재난지역 건강보험료 50% 범위 3개월 경감(인적·물적 동시 피해 6개월), 국민연금 납부예외 최대 1년, 긴급복지 기준 유연 적용, 부상자·유가족·이재민 심리상담",
+                "url": "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1485100&mid=a10503010100",
+                "date": "2025-03-26",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(보건복지부) 「산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 같은 내용 카드뉴스(3.27. 추가 선포 뒤)",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148941083",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "복지부 — 특별재난지역 건강보험료 50% 3개월 경감, 국민연금 납부 예외 최대 1년, 긴급복지 (쿠키뉴스 2025.3.26.)",
+                "url": "https://www.kukinews.com/article/view/kuk202503260295",
+                "date": "2025-03-26",
+                "official": false
+              }
+            ]
+          }
+        },
+        "S33": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "보건복지부 보도자료 「울산-경북-경남지역 산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 특별재난지역 건강보험료 50% 범위 3개월 경감(인적·물적 동시 피해 6개월), 국민연금 납부예외 최대 1년, 긴급복지 기준 유연 적용, 부상자·유가족·이재민 심리상담",
+                "url": "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1485100&mid=a10503010100",
+                "date": "2025-03-26",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(보건복지부) 「산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 같은 내용 카드뉴스(3.27. 추가 선포 뒤)",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148941083",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "복지부 — 특별재난지역 건강보험료 50% 3개월 경감, 국민연금 납부 예외 최대 1년, 긴급복지 (쿠키뉴스 2025.3.26.)",
+                "url": "https://www.kukinews.com/article/view/kuk202503260295",
+                "date": "2025-03-26",
+                "official": false
+              }
+            ]
+          }
+        },
+        "S26": {
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "산불 피해 농가 생계비 지급·전기요금·통신비 등 감면 (경향신문 2025.4.2.)",
+                "url": "https://www.khan.co.kr/article/202504022039015",
+                "date": "2025-04-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "S29": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "정책브리핑(과학기술정보통신부) 「산불 대응 '현장지원반' 가동」 — 특별재난지역 이동통신·시내전화·인터넷전화·유료방송 요금 감면 현장 안내",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148941104",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(과학기술정보통신부) 「산불 특별재난지역 통신요금 감면 확대」 — 이동전화 요금 전액, 별도 신청 없이 감면",
+                "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148943837",
+                "date": "2025-05-29",
+                "official": true
+              },
+              {
+                "title": "산불 피해 농가 생계비 지급·전기요금·통신비 등 감면 (경향신문 2025.4.2.)",
+                "url": "https://www.khan.co.kr/article/202504022039015",
+                "date": "2025-04-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "G09": {
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "우정사업본부, 산불 특별재난지역 우체국 예금 수수료 면제·보험료 납입 유예 (경북매일 2025.3.26.)",
+                "url": "https://kbmaeil.com/article/202503260913561",
+                "date": "2025-03-26",
+                "official": false
+              }
+            ]
+          }
+        },
+        "W01": {
+          "verification": {
+            "status": "verified",
+            "checked": "2026-12-12",
+            "sources": [
+              {
+                "title": "보건복지부 보도자료 「울산-경북-경남지역 산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 특별재난지역 건강보험료 50% 범위 3개월 경감(인적·물적 동시 피해 6개월), 국민연금 납부예외 최대 1년, 긴급복지 기준 유연 적용, 부상자·유가족·이재민 심리상담",
+                "url": "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1485100&mid=a10503010100",
+                "date": "2025-03-26",
+                "official": true
+              },
+              {
+                "title": "정책브리핑(보건복지부) 「산불 관련 재난대응 체계 강화 및 취약계층 긴급지원 실시」 — 같은 내용 카드뉴스(3.27. 추가 선포 뒤)",
+                "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148941083",
+                "date": "2025-03-28",
+                "official": true
+              },
+              {
+                "title": "복지부 — 특별재난지역 건강보험료 50% 3개월 경감, 국민연금 납부 예외 최대 1년, 긴급복지 (쿠키뉴스 2025.3.26.)",
+                "url": "https://www.kukinews.com/article/view/kuk202503260295",
+                "date": "2025-03-26",
+                "official": false
+              }
+            ]
+          }
+        }
+      },
+      "exclude_programs": [
+        "T01",
+        "T02",
+        "T03",
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "program_overrides": [
+        {
+          "program_id": "D01",
+          "detail": "산불은 사회재난이라 「사회재난 구호 및 복구 비용 부담기준 등에 관한 규정」에 따른 피해 신고 — 읍·면·동 행정복지센터. 신고 기한은 시·군 공고 확인",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-16호 사회재난 운영지침 제2조 — 특별재난지역으로 선포된 사회재난에 적용",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162621323",
+                "date": "2026-11-10",
+                "official": true
+              }
+            ]
+          },
+          "name": "사회재난 피해 신고"
+        },
+        {
+          "program_id": "D02B",
+          "detail": "2025.5.2. 중대본: 전소 주택은 추가 국비 6,000만 원을 더 지원하고, 기부금까지 합치면 최소 1억 원 이상(위 기준 금액은 정부 지원분만 계산) — 철거·폐기물 처리비는 국비 전액(보도 기준)",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "행정안전부고시 제2026-18호 「사회재난 생활안정지원 항목별 단가」 — 주거비는 자연재난 복구비용 산정기준, 세입자 600만 원·교육비 100만 원",
+                "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=162637617",
+                "date": "2026-11-10",
+                "official": true
+              }
+            ]
+          },
+          "from": "2025-05-02"
+        },
+        {
+          "program_id": "A01",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」(2025.5.2., 농촌정책과)",
+                "url": "https://www.mafra.go.kr/bbs/home/792/574089/artclView.do",
+                "date": "2025-05-02",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 농업분야 지원단가·지원율 상향 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          },
+          "detail": "2025.5.2. 농식품부: 피해가 큰 6개 농작물(사과·복숭아·단감·체리·배·마늘)은 대파대 단가를 100% 현실화하고 대파대 보조율 50%→100%",
+          "from": "2025-05-02"
+        },
+        {
+          "program_id": "A02",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」(2025.5.2., 농촌정책과)",
+                "url": "https://www.mafra.go.kr/bbs/home/792/574089/artclView.do",
+                "date": "2025-05-02",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 농업분야 지원단가·지원율 상향 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          },
+          "detail": "2025.5.2. 농식품부: 가축 입식비 보조율 50%→100%",
+          "from": "2025-05-02"
+        },
+        {
+          "program_id": "A03",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」(2025.5.2., 농촌정책과)",
+                "url": "https://www.mafra.go.kr/bbs/home/792/574089/artclView.do",
+                "date": "2025-05-02",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 농업분야 지원단가·지원율 상향 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          },
+          "detail": "2025.5.2. 농식품부: 비닐하우스·과수재배시설·축사·시설 내 설비 보조율 35%→45%",
+          "from": "2025-05-02"
+        },
+        {
+          "program_id": "A04",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」(2025.5.2., 농촌정책과)",
+                "url": "https://www.mafra.go.kr/bbs/home/792/574089/artclView.do",
+                "date": "2025-05-02",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 농업분야 지원단가·지원율 상향 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          },
+          "detail": "2025.5.2. 농식품부: 농기계 지원 기종 11종→38종(피해 기종 전부), 보조율 35%→50%",
+          "from": "2025-05-02"
+        },
+        {
+          "program_id": "A05",
+          "verification": {
+            "status": "verified",
+            "sources": [
+              {
+                "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」(2025.5.2., 농촌정책과)",
+                "url": "https://www.mafra.go.kr/bbs/home/792/574089/artclView.do",
+                "date": "2025-05-02",
+                "official": true
+              },
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 농업분야 지원단가·지원율 상향 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          },
+          "detail": "2025.5.2. 농식품부: 생계비 기존 1개월분에 더해 일반작물 면적별 1~2개월분, 채소작물·가축 1~5개월분, 과수 7~11개월분 추가 지원",
+          "from": "2025-05-02"
+        }
+      ],
+      "amount_overrides": {
+        "D02B": {
+          "extra_by_damage": {
+            "전파": 60000000
+          },
+          "basis": "전파 추가 국비 6,000만 원(중대본 2025.5.2.)",
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        },
+        "D03": {
+          "amount": 10000000,
+          "basis": "업체당 1,000만 원 — 소상공인 지원금 500만→1,000만 원 상향(중대본 2025.5.2.)",
+          "verification": {
+            "status": "press_only",
+            "sources": [
+              {
+                "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+                "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+                "date": "2025-05-02",
+                "official": false
+              }
+            ]
+          }
+        }
+      },
+      "stats": {
+        "summary": "인명피해 183명(사망 27·부상 156), 산림 10만 4천ha, 주택 3,848동 — 피해액 1조 818억 원, 복구비 1조 8,809억 원(중대본 2025.5.2.)",
+        "source": {
+          "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 주택 전파 추가 국비 6,000만 원, 소상공인 500만→1,000만 원, 구호금·장례비, 신축매입임대 1,000호, 통합심리지원 (뉴스서울 전재)",
+          "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+          "date": "2025-05-02",
+          "official": false
+        }
+      },
+      "contact": {
+        "agency": "행정안전부 재난복구지원과 · 읍·면·동 행정복지센터",
+        "phone": "110"
+      },
+      "caveats": [
+        "사회재난 지원은 특별재난지역으로 선포된 시·군에만 적용돼요(사회재난 운영지침 제2조)",
+        "금액은 규정·고시상 기준 단가와 2025.5.2. 중대본 상향 기준(주택·소상공인은 보도, 농업은 농식품부 원문) — 최종 지급액은 시·군 조사로 확정",
+        "농업 지원은 평상시 지원율 안내 — 작물·면적·기종별 금액은 시·군 농업 부서 조사로 정해져요. 산림작물 지원은 아직 안내하지 않아요",
+        "2026.1.29.부터 산불 특별법에 따른 피해구제 신청을 2027.1.28.까지 받아요(보도 기준) — 기존 지원과 별도로 추가 지원을 신청하는 절차예요"
+      ],
+      "presets": [
+        {
+          "date": "2025-03-23",
+          "label": "3/23 · 산청 선포 후"
+        },
+        {
+          "date": "2025-03-25",
+          "label": "3/25 · 울주·의성·하동 추가 후"
+        },
+        {
+          "date": "2025-03-28",
+          "label": "3/28 · 경북 4곳 추가 후"
+        },
+        {
+          "date": "2025-04-11",
+          "label": "4/11 · 경북 신고 기한 연장 후"
+        }
+      ],
+      "presets_hint": "안동시를 고르고 3/25 → 3/28로 바꿔 보면, 선포 전에는 받을 수 없던 지원이 추가 선포로 한꺼번에 생기는 걸 볼 수 있어요.",
+      "changes_from": "2025-03-23",
+      "extra_targets": [
+        {
+          "v": "농어업",
+          "label": "농업(작물·가축·시설)"
+        }
+      ],
+      "samples": [
+        {
+          "label": "산청군 · 주택 전파 70㎡",
+          "sub": "3/23 산청 선포 뒤",
+          "body": {
+            "sigungu_code": "48860",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3,
+              "floor_area_m2": 70
+            },
+            "as_of": "2025-03-23"
+          }
+        },
+        {
+          "label": "안동시 · 주택 전파 70㎡",
+          "sub": "3/25 — 안동은 3/27 추가 선포 전",
+          "body": {
+            "sigungu_code": "47170",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3,
+              "floor_area_m2": 70
+            },
+            "as_of": "2025-03-25"
+          }
+        },
+        {
+          "label": "같은 안동 집",
+          "sub": "3/28 추가 선포 뒤 — 새로 받는 지원",
+          "body": {
+            "sigungu_code": "47170",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": true,
+              "is_tenant": false,
+              "household_size": 3,
+              "floor_area_m2": 70
+            },
+            "as_of": "2025-03-28"
+          }
+        },
+        {
+          "label": "안동 · 세입자 집 전소",
+          "sub": "3/28 — 세입자 보조 600만 원",
+          "body": {
+            "sigungu_code": "47170",
+            "emd": "",
+            "target": "주택",
+            "damage_type": "전파",
+            "extra": {
+              "is_resident": true,
+              "is_owner": false,
+              "is_tenant": true,
+              "household_size": 3
+            },
+            "as_of": "2025-03-28"
+          }
+        },
+        {
+          "label": "영덕 · 횟집 전소",
+          "sub": "3/28 — 소상공인 1,000만 원(보도 기준)",
+          "body": {
+            "sigungu_code": "47770",
+            "emd": "",
+            "target": "사업장",
+            "damage_type": "전파",
+            "extra": {
+              "is_business": true,
+              "is_sme": false,
+              "is_sme_corp": false
+            },
+            "as_of": "2025-03-28"
+          }
+        },
+        {
+          "label": "의성 · 사과 과수원",
+          "sub": "4/11 — 농업 지원(대파대·생계비)",
+          "body": {
+            "sigungu_code": "47730",
+            "emd": "",
+            "target": "농어업",
+            "damage_type": "해당없음",
+            "extra": {
+              "has_crop_damage": true,
+              "has_livestock_loss": false,
+              "has_farm_facility_damage": false,
+              "has_farm_machine_damage": false,
+              "main_livelihood_damaged": true
+            },
+            "as_of": "2025-04-11"
+          }
+        }
+      ],
+      "demo_line": "지난 재난 시연 · 선포 날짜는 원문 기준, 농업 상향분·경북 신고 기한 연장은 보도 기준이에요",
+      "brief": {
+        "lines": [
+          "인명피해 183명(사망 27) · 산림 10만 4천ha · 주택 3,848동 — 피해액 1조 818억 원, 복구비 1조 8,809억 원(1987년 통계 이래 최대)",
+          "그때 오른 지원: 전소 주택 국비 6,000만 원 추가, 소상공인 500만→1,000만 원, 사과·배 등 6개 작물 대파대 지원율 50%→100%"
+        ],
+        "verification": {
+          "status": "press_only",
+          "checked": "2026-12-12",
+          "sources": [
+            {
+              "title": "중대본 「산불로 무너진 국민의 삶, 정부가 함께 다시 일으켜 세웁니다」(2025.5.2.) — 피해액 1조 818억 원·복구비 1조 8,809억 원, 주택·소상공인 상향 (뉴스서울 전재)",
+              "url": "https://newsseoul.co.kr/news/view/1065609618085862",
+              "date": "2025-05-02",
+              "official": false
+            },
+            {
+              "title": "농림축산식품부 보도자료 「3월 경북·경남·울산 산불 농업분야 피해 복구비 2배 이상 확대, 1,064억원 지원」 — 5.2. 중대본 심의·의결, 대파대 지원율 50%→100%",
+              "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156687585",
+              "date": "2025-05-02",
+              "official": true
+            }
+          ]
+        },
+        "note": "농업 상향은 농식품부 원문, 주택·소상공인 상향과 피해 규모는 중대본 발표 전재 기사 기준"
+      }
+    }
+  ]
+}

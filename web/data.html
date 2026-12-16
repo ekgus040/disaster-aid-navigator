@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>데이터 수집 현황 — 재난지원 내비게이터</title>
+<style>
+:root{--ink:#191f28;--sub:#4e5968;--mute:#8b95a1;--line:#e5e8eb;--ground:#f2f4f6;--paper:#fff;--acc:#1b64da;--accsoft:#e8f3ff;--ok:#12805c;--oksoft:#e6f6ef;--warn:#b25e09;--warnsoft:#fff4e5;--late:#d22030}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -16px;padding:12px 16px;background:var(--ground)}
+.bar a{color:var(--sub);text-decoration:none;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-12px}
+.bar b{font-size:18px}
+h1{margin:10px 4px 4px;font-size:24px;letter-spacing:-.03em}
+.lead{margin:0 4px 14px;color:var(--sub);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sum div{background:var(--paper);border-radius:16px;padding:14px}
+.sum b{display:block;font-size:24px;color:var(--acc)}.sum span{font-size:13px;color:var(--sub)}
+h2{margin:22px 4px 8px;font-size:16px}
+.src{background:var(--paper);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.src .hd{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.src .hd b{flex:1;font-size:16px}
+.tag{flex:0 1 auto;max-width:100%;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accsoft);color:var(--acc)}
+.tag.ai{background:#f3e8ff;color:#7a35c9}.tag.man{background:var(--ground);color:var(--sub)}
+.meta{color:var(--sub);font-size:13px}
+.st{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.st i{font-style:normal;color:var(--mute)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--late);font-weight:700}.none{color:var(--mute)}
+.note{margin-top:18px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><a href="/" aria-label="첫 화면으로">‹</a><b>데이터 수집 현황</b></div>
+  <h1>무엇을, 어떻게 모으나요</h1>
+  <p class="lead">지원 판정에 쓰는 데이터를 어디서 어떤 방식으로 받는지, 최근에 잘 받았는지 그대로 보여 드려요. 주민이 입력한 내용·개인정보는 기록하지 않아요.</p>
+  <div class="sum" id="sum"></div>
+  <h2>공공 데이터·공고</h2>
+  <div id="src"></div>
+  <div id="victims"></div>
+  <h2>AI 호출 (네이버클라우드 CLOVA)</h2>
+  <div id="ai"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function ago(t) {
+  if (!t) return '';
+  const m = Math.round((Date.now() - new Date(t)) / 60000);
+  return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`;
+}
+// 실패 표시는 '마지막 시도가 실패'일 때만(11.21.) — 이미 다시 성공한 지난 실패(예: 4일 전 시간 초과)는 성공률에만 반영
+const down = s => !!s.last_fail && (!s.last_ok || new Date(s.last_fail) > new Date(s.last_ok));
+function stat(s) {
+  if (!s) return '<div class="st"><span class="none">실시간 호출 없음 — 구축·확인 때 사용</span></div>';
+  if (!s.calls) return `<div class="st"><span class="none">호출 기록 쌓이는 중</span>${s.held != null ? `<span><i>보유</i> ${s.held.toLocaleString()}건</span>` : ''}</div>`;
+  return `<div class="st"><span class="${s.last_ok ? 'ok' : 'bad'}">${s.last_ok ? '최근 성공 ' + ago(s.last_ok) : '성공 기록 없음'}</span>
+    <span><i>성공률</i> ${(s.rate * 100).toFixed(s.rate === 1 ? 0 : 1)}% (${s.ok}/${s.calls})</span>
+    ${s.last_n ? `<span><i>최근 받은 건수</i> ${s.last_n.toLocaleString()}건</span>` : ''}
+    ${s.held != null ? `<span><i>보유</i> ${s.held.toLocaleString()}건</span>` : ''}
+    ${down(s) ? `<span class="bad">지금 연결 실패 · ${ago(s.last_fail)}${s.last_error ? ` (${esc(s.last_error)})` : ''} — 다음 확인 때 다시 받아요</span>` : ''}</div>`;
+}
+// 키를 기다려 아직 부르지 못한 출처는 이유를 보여 줌(11.21.)
+const statOf = x => x.waiting ? `<div class="st"><span class="none">${esc(x.waiting)}</span></div>` : stat(x.stat);
+const tag = h => h.includes('AI') ? 'ai' : h.startsWith('API') ? '' : 'man';
+fetch('/api/data-status').then(r => r.json()).then(d => {
+  const api = d.sources.filter(s => s.how.startsWith('API')).length;
+  $('#sum').innerHTML = `<div><b>${d.sources.length}</b><span>데이터 출처</span></div><div><b>${api}</b><span>API로 받는 출처</span></div>
+    <div><b>${d.kb.verified}/${d.kb.programs}</b><span>원문 대조한 지원 제도</span></div>`;
+  $('#src').innerHTML = d.sources.map(s => `<div class="src"><div class="hd"><b>${esc(s.name)}</b><span class="tag ${tag(s.how)}">${esc(s.how)}</span></div>
+    <div class="meta">${esc(s.by)} · ${esc(s.what)}</div><div class="meta">갱신: ${esc(s.when)}</div>${statOf(s)}</div>`).join('');
+  $('#ai').innerHTML = d.ai.map(s => `<div class="src"><div class="hd"><b>${esc(s.name)}</b></div>${stat(s.stat)}</div>`).join('');
+  $('#note').textContent = d.note;
+}).catch(() => { $('#src').innerHTML = '<div class="src">현황을 불러오지 못했어요.</div>'; });
+// 이재민 통계(11.21.) — 행정안전부 통계연보(재해연보) 지역별 이재민 발생: 해마다 얼마나 많은 가구가 이 서비스가 필요한 상황이 되는지
+fetch('/api/stats/victims').then(r => r.json()).then(v => {
+  if (!v.available || !v.years || !v.years.length) { $('#victims').innerHTML = `<div class="src"><div class="hd"><b>해마다 생기는 이재민 (재해연보)</b></div><div class="st"><span class="none">${esc(v.message || '데이터 연결 전')}</span></div></div>`; return; }
+  const mx = Math.max(...v.years.map(y => y.households), 1);
+  $('#victims').innerHTML = `<div class="src"><div class="hd"><b>해마다 생기는 이재민 (재해연보 ${esc(v.span)})</b></div>
+    <div class="meta">해마다 <b>${(v.median_households || 0).toLocaleString()}세대</b>(중앙값) · 평균 ${v.avg.households.toLocaleString()}세대 · 경남 평균 ${v.avg.gn_households.toLocaleString()}세대 — 이 서비스가 필요한 주민 수의 근거</div>
+    ${v.years.map(y => `<div style="display:grid;grid-template-columns:48px 1fr 120px;gap:8px;align-items:center;margin-top:6px;font-size:14px"><span>${y.year}</span><span style="background:var(--line,#E5E8EB);border-radius:6px;height:10px;overflow:hidden"><i style="display:block;height:100%;width:${(y.households / mx * 100).toFixed(1)}%;background:#1B64DA"></i></span><span>${y.households.toLocaleString()}세대</span></div>`).join('')}
+    <div class="meta" style="margin-top:8px">출처: ${esc(v.source)}</div></div>`;
+}).catch(() => {});
+</script>
+</body>
+</html>

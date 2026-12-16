@@ -1,0 +1,375 @@
+{
+ "_note": "2025년 3월 영남 산불(사회재난) 시연 재난 정답셋 — 행안부 선포 원문·사회재난 운영지침·단가 고시·특별법 시행령 원문 + 보도(5.2. 상향, 경북 신고 기한 연장)로 작성. 11.25. 독립 채점 '산불은 시연만 있고 정답셋이 없음' 지적 반영",
+ "status": "draft",
+ "event": "EV-2025-03-YN-FIRE",
+ "scenarios": [
+  {
+   "id": "FIRE-01",
+   "desc": "안동 주택 전파 소유자 70㎡, 안동 선포(3.27.) 전 — 생활안정지원은 선포 뒤에만",
+   "profile": {
+    "sigungu_code": "47170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2025-03-25",
+   "expect": {
+    "include": {
+     "D02B": "조건 변경 시 재확인",
+     "D01": "추가 확인 필요"
+    },
+    "exclude": [
+     "D04",
+     "F01"
+    ]
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "사회재난 운영지침(행정안전부고시 제2026-16호) 제2조 — 생활안정지원은 특별재난지역으로 선포된 사회재난에만"
+   ]
+  },
+  {
+   "id": "FIRE-02",
+   "desc": "안동 같은 조건, 선포 다음 날 — 주택 복구비 30%(2,610만) + 전파 추가 국비 6,000만",
+   "profile": {
+    "sigungu_code": "47170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2025-03-28",
+   "expect": {
+    "include": {
+     "D02B": "현재 확인 가능"
+    },
+    "cash": {
+     "D02B": 86100000
+    }
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "행정안전부고시 제2026-18호 사회재난 생활안정지원 항목별 단가 — 주거비는 자연재난 복구비용 산정기준(국토부 고시, 66~82㎡ 전파 8,700만·반파 4,350만, 지원 30%), 세입자 600만",
+    "중대본 2025.5.2.(보도 전재) — 주택 전파 추가 국비 6,000만, 소상공인 1,000만"
+   ]
+  },
+  {
+   "id": "FIRE-03",
+   "desc": "산청 세입자 3인 전파, 산청 선포 다음 날 — 세입자 보조 600만, 주택 복구비는 소유자만",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": false,
+     "is_tenant": true,
+     "household_size": 3
+    }
+   },
+   "as_of": "2025-03-23",
+   "expect": {
+    "include": {
+     "D04": "현재 확인 가능"
+    },
+    "cash": {
+     "D04": 6000000
+    },
+    "exclude": [
+     "D02B"
+    ]
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "행정안전부고시 제2026-18호 사회재난 생활안정지원 항목별 단가 — 주거비는 자연재난 복구비용 산정기준(국토부 고시, 66~82㎡ 전파 8,700만·반파 4,350만, 지원 30%), 세입자 600만"
+   ]
+  },
+  {
+   "id": "FIRE-04",
+   "desc": "산청 소유자 반파 75㎡ — 반파 단가 4,350만의 30%(1,305만), 전파 추가 국비는 반파에 없음",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "반파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 75
+    }
+   },
+   "as_of": "2025-03-23",
+   "expect": {
+    "include": {
+     "D02B": "현재 확인 가능"
+    },
+    "cash": {
+     "D02B": 13050000
+    }
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "행정안전부고시 제2026-18호 사회재난 생활안정지원 항목별 단가 — 주거비는 자연재난 복구비용 산정기준(국토부 고시, 66~82㎡ 전파 8,700만·반파 4,350만, 지원 30%), 세입자 600만",
+    "중대본 2025.5.2.(보도 전재) — 주택 전파 추가 국비 6,000만, 소상공인 1,000만"
+   ]
+  },
+  {
+   "id": "FIRE-05",
+   "desc": "안동 반파, 4.11. 기준 — 경북 5개 시·군 신고 4.15.까지 연장(보도 기준)",
+   "profile": {
+    "sigungu_code": "47170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "반파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 75
+    }
+   },
+   "as_of": "2025-04-11",
+   "expect": {
+    "include": {
+     "D01": "추가 확인 필요"
+    },
+    "deadline": {
+     "D01": "2025-04-15"
+    },
+    "deadline_verified": {
+     "D01": false
+    }
+   },
+   "basis": [
+    "경북매일 2025.4.10. — 경북 사유시설 피해 신고 4.15.까지 연장",
+    "사회재난 구호 및 복구 비용 부담기준 등에 관한 규정 제5조"
+   ]
+  },
+  {
+   "id": "FIRE-06",
+   "desc": "산청 반파, 4.11. 기준 — 경북 연장은 경남에 적용 안 함(기한은 시·군 공고 확인)",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "반파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 75
+    }
+   },
+   "as_of": "2025-04-11",
+   "expect": {
+    "include": {
+     "D01": "추가 확인 필요"
+    },
+    "deadline": {
+     "D01": null
+    }
+   },
+   "basis": [
+    "경북매일 2025.4.10.(경북 5개 시·군만)"
+   ]
+  },
+  {
+   "id": "FIRE-07",
+   "desc": "하동 소상공인 가게 — 업체당 1,000만(보도 기준), 이 재난 적용 발표 원문 확인 전이라 추가 확인",
+   "profile": {
+    "sigungu_code": "48850",
+    "emd": "",
+    "target": "사업장",
+    "damage_type": "전파",
+    "extra": {
+     "is_business": true,
+     "is_sme": false,
+     "is_sme_corp": false
+    }
+   },
+   "as_of": "2025-03-25",
+   "expect": {
+    "include": {
+     "D03": "추가 확인 필요"
+    },
+    "cash": {
+     "D03": 10000000
+    }
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "중대본 2025.5.2.(보도 전재) — 주택 전파 추가 국비 6,000만, 소상공인 1,000만"
+   ]
+  },
+  {
+   "id": "FIRE-08",
+   "desc": "울주 농작물 피해, 울주 선포(3.24.) 전 — 농업 지원도 선포 뒤",
+   "profile": {
+    "sigungu_code": "31710",
+    "emd": "",
+    "target": "농어업",
+    "damage_type": "해당없음",
+    "extra": {
+     "has_crop_damage": true,
+     "has_livestock_loss": false,
+     "has_farm_facility_damage": false,
+     "has_farm_machine_damage": false,
+     "main_livelihood_damaged": false
+    }
+   },
+   "as_of": "2025-03-23",
+   "expect": {
+    "include": {
+     "A01": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "사회재난 운영지침(행정안전부고시 제2026-16호) 제2조 — 생활안정지원은 특별재난지역으로 선포된 사회재난에만",
+    "농식품부 2025.8.17. 보도자료 — 대파대·농약대 평상시 지원율"
+   ]
+  },
+  {
+   "id": "FIRE-09",
+   "desc": "울주 농작물 피해, 선포 다음 날 — 대파대·농약대 확인 가능, 가축 피해 없으면 입식비 제외",
+   "profile": {
+    "sigungu_code": "31710",
+    "emd": "",
+    "target": "농어업",
+    "damage_type": "해당없음",
+    "extra": {
+     "has_crop_damage": true,
+     "has_livestock_loss": false,
+     "has_farm_facility_damage": false,
+     "has_farm_machine_damage": false,
+     "main_livelihood_damaged": false
+    }
+   },
+   "as_of": "2025-03-25",
+   "expect": {
+    "include": {
+     "A01": "현재 확인 가능"
+    },
+    "exclude": [
+     "A02"
+    ]
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "농식품부 2025.8.17. 보도자료"
+   ]
+  },
+  {
+   "id": "FIRE-10",
+   "desc": "안동 전파, 2026.2.1. 기준 — 산불 특별법 피해구제 신청 2027.1.28.까지(시행령 원문)",
+   "profile": {
+    "sigungu_code": "47170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2026-02-01",
+   "expect": {
+    "include": {
+     "F01": "현재 확인 가능"
+    },
+    "deadline": {
+     "F01": "2027-01-28"
+    },
+    "deadline_verified": {
+     "F01": true
+    }
+   },
+   "basis": [
+    "산불 특별법 시행령 제12조⑪(대통령령 제36587호)"
+   ]
+  },
+  {
+   "id": "FIRE-11",
+   "desc": "안동 전파, 2025.12.1. 기준 — 특별법 시행령(2026.1.28.) 전이라 피해구제 신청 안내 안 함",
+   "profile": {
+    "sigungu_code": "47170",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2025-12-01",
+   "expect": {
+    "exclude": [
+     "F01"
+    ],
+    "include": {
+     "D02B": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "산불 특별법 시행령 시행일(2026.1.29.)"
+   ]
+  },
+  {
+   "id": "FIRE-12",
+   "desc": "산청 전파 소유자, 고등학생 1명(학교 모름) — 교육비 대상이지만 무상교육 학교면 금액 없음",
+   "profile": {
+    "sigungu_code": "48860",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70,
+     "high_schoolers": 1,
+     "has_high_schooler": true
+    }
+   },
+   "as_of": "2025-03-23",
+   "expect": {
+    "include": {
+     "D06": "현재 확인 가능"
+    },
+    "no_cash": [
+     "D06"
+    ]
+   },
+   "basis": [
+    "행안부 보도자료 산불 특별재난지역 선포(3.22. 산청, 3.24. 울주·의성·하동, 3.27. 안동·청송·영양·영덕)",
+    "행정안전부고시 제2026-18호 사회재난 생활안정지원 항목별 단가 — 주거비는 자연재난 복구비용 산정기준(국토부 고시, 66~82㎡ 전파 8,700만·반파 4,350만, 지원 30%), 세입자 600만",
+    "고교 무상교육(2021 전면 시행)"
+   ]
+  }
+ ]
+}

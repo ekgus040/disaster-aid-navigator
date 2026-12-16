@@ -1,0 +1,11 @@
+{"_note": "형식 예시 — 플랫폼 데이터 상세 페이지의 응답 명세(Response Element)대로 만든 테스트용 값. 실제 관측 기록 아님. 서비스 키 발급 후 실제 응답으로 교체",
+ "code": "000", "message": "SUCCESS", "dataCount": "2",
+ "data": [
+  {"eventId": "EX-1", "eventCreateDt": "202608160300", "msfrtType": "홍수", "instt": "EX", "dataClsf": "fldfct",
+   "content": [{"contentName": "예시 하천지점", "coordinateId": "EX01", "coodinate": "34.880, 128.420",
+                "affectArea": "POLYGON((128.40 34.86, 128.45 34.86, 128.45 34.90, 128.40 34.90, 128.40 34.86))",
+                "contentInfo": "fldwrnisu", "contentDesc": "형식 예시", "contentStartDt": "202608160300", "contentEndDt": "202608171200"}]},
+  {"eventId": "EX-2", "eventCreateDt": "202608161000", "msfrtType": "홍수", "instt": "EX", "dataClsf": "dam",
+   "content": [{"contentName": "예시 댐", "coordinateId": "EX02", "coodinate": "37.50, 127.30", "affectArea": "",
+                "contentInfo": "damflow", "contentDesc": "형식 예시", "contentStartDt": "202608161000", "contentEndDt": "202608161800"}]}
+ ]}

@@ -1,0 +1,22 @@
+{
+  "_note": "정부24 공공서비스(혜택) 재난 관련 결과를 사람이 검토한 기록(11.21., 운영 서버 실데이터 30건). verdict: in_kb(지식베이스에 이미 있음) · candidate(추가 후보 — 원문 대조 뒤 build_programs.py) · prevent(평시 대비 — 보험료·예방 장비·체험·채용) · unrelated(재난 피해 지원 아님). 새 서비스ID는 '검토 전'으로 운영자 화면에 올라옴",
+  "537000000207": {"verdict": "in_kb", "kb": "N01", "note": "거제시 재난심리지원 = 재난심리회복지원(거제 운영분)"},
+  "PTR000051664": {"verdict": "in_kb", "kb": "N01"},
+  "SD0000008677": {"verdict": "in_kb", "kb": "A01,A03", "note": "농업재해 복구비(대파대·농약대·시설 복구)"},
+  "SD0000010647": {"verdict": "in_kb", "kb": "G08C", "note": "중소기업 긴급경영안정자금(재해)"},
+  "171000000002": {"verdict": "in_kb", "kb": "G09", "note": "우체국 금융 수수료 면제·보험료 납입 유예"},
+  "183000000007": {"verdict": "in_kb", "kb": "G24", "note": "보훈대상 재해위로금"},
+  "B55247300004": {"verdict": "in_kb", "kb": "G08D", "note": "재해중소기업 특례보증(소상공인 재해자금 보증)"},
+  "140000000180": {"verdict": "candidate", "note": "임업인 자연재해 피해 복구(대파대·농약대·생계비·학자금) — 산불·산사태 임가. 지식베이스는 융자(G08B)만 있음 → 산림청 원문 대조 뒤 추가"},
+  "B27000100051": {"verdict": "candidate", "note": "중대재해(중앙재난안전대책본부 구성 재난) 피해자·유족 무료 소송대리 — 사회재난(산불 등) 확장 때 법률지원(G22)과 함께 검토"},
+  "648000001069": {"verdict": "prevent"}, "539000000116": {"verdict": "prevent"}, "547000000107": {"verdict": "prevent"},
+  "648000001052": {"verdict": "prevent"}, "547000000123": {"verdict": "prevent"}, "648000001010": {"verdict": "prevent"},
+  "648000001073": {"verdict": "prevent"}, "648000001024": {"verdict": "prevent"}, "648000001066": {"verdict": "prevent"},
+  "SD0000002951": {"verdict": "prevent"}, "SD0000020007": {"verdict": "prevent"}, "SD0000020008": {"verdict": "prevent"},
+  "149200000069": {"verdict": "prevent"}, "WII000001130": {"verdict": "prevent", "note": "풍수해보험료 지원 — 다음 재난 대비 안내로는 쓸 만함"},
+  "O00020600002": {"verdict": "prevent"}, "999000000049": {"verdict": "prevent", "note": "산불재난특수진화대 채용"},
+  "531000000651": {"verdict": "unrelated", "note": "재난 현장 응급의료소 운영(진주시)"},
+  "129000000007": {"verdict": "unrelated"}, "B27000100016": {"verdict": "unrelated", "note": "산업재해 근로자"},
+  "SD0000008743": {"verdict": "unrelated", "note": "'재난적 의료비' — 고액 의료비 지원"},
+  "183000000022": {"verdict": "unrelated", "note": "의무경찰·의무소방원 공무 중 재해보상"}
+}

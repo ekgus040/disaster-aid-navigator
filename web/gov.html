@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>재난지원 내비게이터 · 지자체 현황판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#191F28;--sub:#4E5968;--mute:#6B7684;--line:#E5E8EB;--bg:#F2F4F6;--card:#fff;--accent:#1B64DA;--soft:#E8F1FD;--warn:#B54708;--warnbg:#FEF0E3;
+--s1:#E8F1FD;--s2:#C3DAFA;--s3:#8AB6F2;--s4:#4A8AE6;--s5:#1B64DA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 12px}
+.meta{color:var(--sub);font-size:14.5px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select,input,button{font:inherit;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{cursor:pointer}button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:2px 7px;vertical-align:2px}
+.b-demo{background:var(--warnbg);color:var(--warn)}.b-zone{background:var(--accent);color:#fff}.b-out{background:var(--soft);color:var(--sub)}.b-risk{background:var(--warnbg);color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:none}
+.kpi b{display:block;font-size:30px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.kpi span{font-size:15px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:12px 0;box-shadow:none}
+.grid .card{margin:0}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.todo li:last-child{border:0}
+.todo .ic{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ic.w{background:var(--warnbg);color:var(--warn)}.ic.i{background:var(--s1);color:var(--accent)}
+.todo b{display:block;font-size:17px}
+.trend{display:flex;align-items:flex-end;gap:2px;height:140px;padding-top:18px;position:relative;border-bottom:1px solid var(--line)}
+.trend .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.trend .bar{background:var(--s4);border-radius:4px 4px 0 0;min-height:1px}
+.trend .col:hover .bar{background:var(--s5)}
+.trend .mark{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--accent);font-weight:700;white-space:nowrap}
+.trend .col.dec::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--s3)}
+.xl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600;color:var(--sub);font-size:14px}
+td.n{text-align:center;font-variant-numeric:tabular-nums;border-left:2px solid #fff}
+.hb{display:grid;grid-template-columns:minmax(140px,42%) 1fr 60px;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .track{background:var(--soft);border-radius:4px;height:10px}.hb .fill{background:var(--s4);height:10px;border-radius:4px}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:6px 9px;border-radius:6px;display:none;z-index:9}
+.err{color:#B42318}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.tiers button{display:flex;gap:6px;align-items:center}.tiers button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.t-first{background:#FDE7E7;color:#9F1C1C}.t-check{background:var(--warnbg);color:var(--warn)}.t-normal{background:var(--soft);color:var(--sub)}.t-ready{background:var(--s1);color:var(--accent)}
+.sig{display:inline-block;min-width:34px;font-size:13px;border-radius:4px;padding:1px 4px;margin-right:3px;text-align:center}
+.s-ok{background:var(--s1);color:var(--accent)}.s-bad{background:#FDE7E7;color:#9F1C1C}.s-na{background:var(--soft);color:var(--mute)}
+#rp td{vertical-align:top}#rp .why{font-size:14px;color:var(--sub)}#rp .badge,#rp td:nth-child(4),#rp td:nth-child(5){white-space:nowrap}
+.tok{display:none;gap:6px;margin-top:8px}
+.foot{margin-top:16px;font-size:14px;color:var(--sub)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.kpi b{font-size:26px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 11.21. 큰 글씨 — 담당 공무원(중장년) 기준 본문 16px·숫자 30px·버튼 44px */
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <div class="meta">재난지원 내비게이터 · 지자체 담당 부서용</div>
+      <h1><span id="sgName">통영시</span> 재난지원 현황판 <span id="demo" class="badge b-demo" hidden></span></h1>
+      <div class="meta" id="sub">주민 조회를 개인 식별 없이 집계해요</div>
+      <div class="meta" id="viewNote" hidden style="margin-top:6px;color:#7A4B00;font-weight:600">보기 전용 시연 화면 — 익명 집계와 시연용 접수 기록만 보여요</div>
+    </div>
+    <div class="ctl">
+      <select id="sg" aria-label="시·군"><option value="48220">통영시</option><option value="48310">거제시</option></select>
+      <select id="preset" aria-label="기준 날짜">
+        <option value="2026-08-22">8/22 · 1차 선포 직후</option>
+        <option value="2026-08-26" selected>8/26 · 신고 마감 직전</option>
+        <option value="2026-09-05">9/5 · 통영 전역 확대 후</option>
+        <option value="2026-09-12">9/12 · 복구 단계</option>
+      </select>
+      <input type="date" id="asof" value="2026-08-26" aria-label="기준일">
+    </div>
+  </div>
+  <div class="tok" id="tokBox"><input id="tok" type="password" placeholder="담당자 토큰"><button class="pri" id="tokSave">확인</button></div>
+  <div id="err" class="err"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>지금 할 일</h2>
+    <ul class="todo" id="todo"></ul>
+  </div>
+
+  <div class="card" id="rpCard">
+    <h2>접수된 피해 기록 — 현장 조사 순서 <span class="badge b-demo" id="rpDemo" hidden>시연용</span></h2>
+    <div class="meta">주민이 동의하고 미리 보낸 피해 기록이에요. 사진 원본은 주민 휴대폰에 있고, 여기에는 사진 점검 결과(원본 지문·촬영 시각/위치·홍수경보 영향범위)만 와요.
+      분류는 방문 순서를 돕는 보조예요. 피해 인정·지원 대상은 담당 공무원의 피해사실 확인으로 정해요.</div>
+    <div class="tiers" id="rpTiers"></div>
+    <div style="overflow-x:auto"><table id="rp"></table></div>
+    <details style="margin-top:8px"><summary class="meta">분류 규칙</summary><ul class="meta" id="rpRules"></ul></details>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>일별 조회 (최근 21일)</h2>
+      <div class="trend" id="trend"></div>
+      <div class="xl" id="xl"></div>
+      <div class="meta" style="margin-top:6px">점선: 특별재난지역 선포일</div>
+    </div>
+    <div class="card">
+      <h2>현금·주거 지원 예상 신청 수요</h2>
+      <div class="meta" style="margin-bottom:6px">해당 판정을 받은 조회 수 — 접수 인력·예산 준비용</div>
+      <div id="demand"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>읍·면·동별 조회 (피해 유형)</h2>
+    <div class="meta" style="margin-bottom:8px" id="rzNote"></div>
+    <div class="meta" style="margin-bottom:8px">색이 진할수록 조회가 많아요. <span class="badge b-zone">선포</span> 특별재난지역 / <span class="badge b-out">범위 밖</span> 기준일 현재 선포 범위 밖</div>
+    <div class="meta" style="margin-bottom:8px" id="foiNote" hidden></div>
+    <div style="overflow-x:auto"><table id="emd"></table></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>이 시·군 과거 침수 기록</h2>
+      <div class="meta" style="margin-bottom:8px">행정안전부 침수흔적도 — 상습 침수 지역 현장 조사 참고(판정에는 쓰지 않아요)</div>
+      <div id="flood"></div>
+    </div>
+    <div class="card">
+      <h2>최근 재해구호 상황보고</h2>
+      <div class="meta" style="margin-bottom:8px">행정안전부 재해구호 상황보고 — 하루 1회 갱신</div>
+      <div id="relief"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>주민이 확인하지 못한 조건 (상위 5)</h2>
+    <div class="meta" style="margin-bottom:6px">판정을 '추가 확인 필요'로 남긴 조건 — 안내문·상담 창구에 확인 방법을 먼저 넣을 항목</div>
+    <div id="missing"></div>
+  </div>
+
+  <div class="card" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="meta" style="flex:1">시연: 모의 조회 데이터를 넣거나 지워요. 모의 데이터는 화면에 '시연용'으로 표시되고, 시연용 번호(010-0000-)에는 문자를 보내지 않아요.</span>
+    <button id="seed">시연 데이터 넣기</button><button id="clear">지우기</button>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tok = () => { try { return localStorage.getItem('adminToken') || ''; } catch { return ''; } };
+// 보기 전용 시연(11.28.): ?view=1 — 익명 집계와 시연용 접수 기록만(실제 접수 기록은 토큰이 있어야)
+const VIEW = new URLSearchParams(location.search).has('view') && !tok();
+if (VIEW) document.getElementById('viewNote').hidden = false;
+async function api(p, method = 'GET') {
+  if (VIEW && method !== 'GET') throw new Error('보기 전용 시연 화면이에요 — 시연 데이터 넣기·지우기는 담당자 토큰이 있어야 해요');
+  const r = await fetch(p, {method, headers: {'X-Admin-Token': tok(), 'X-Admin-View': VIEW ? '1' : ''}});
+  if (r.status === 401) { if (!VIEW) $('#tokBox').style.display = 'flex'; throw new Error('담당자 토큰을 입력해 주세요'); }
+  const d = await r.json(); if (!r.ok) throw new Error(d.detail || r.status); return d;
+}
+$('#tokSave').onclick = () => { try { localStorage.setItem('adminToken', $('#tok').value); } catch {} $('#tokBox').style.display = 'none'; load(); };
+const num = v => typeof v === 'number' ? v : 0;          // '5 미만'은 막대 길이 0으로
+const show = v => typeof v === 'number' ? v.toLocaleString() : v;
+const md = s => s.slice(5).replace('-', '/');
+const tip = $('#tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+let DECL = [];
+async function meta() { try { DECL = (await (await fetch('/api/meta')).json()).event.declarations.map(d => d.date); } catch {} }
+
+function shade(v, max) {
+  if (typeof v !== 'number') return 'var(--s1)';
+  if (!v) return '#fff';
+  const r = v / max; return r > .75 ? 'var(--s5)' : r > .5 ? 'var(--s4)' : r > .25 ? 'var(--s3)' : 'var(--s2)';
+}
+function render(d) {
+  $('#sgName').textContent = d.sigungu;
+  $('#sub').textContent = `기준일 ${d.as_of} · 2026년 8월 호우 · ${d.privacy}`;
+  const demo = $('#demo'); demo.hidden = !d.demo_rows; demo.style.display = d.demo_rows ? '' : 'none'; /* CSS가 hidden을 덮어써 '조회 0건 모두 모의'가 뜨던 문제 */ demo.textContent = typeof (d.kpi || {}).queries === 'number' && d.demo_rows >= d.kpi.queries ? `시연용 모의 데이터 — 조회 ${d.demo_rows.toLocaleString()}건 모두 모의` : `조회 ${show((d.kpi || {}).queries || 0)}건 중 ${d.demo_rows.toLocaleString()}건은 시연용 모의 데이터`;
+  const k = d.kpi;
+  $('#kpis').innerHTML = [
+    [show(k.queries), '누적 조회'], [show(k.queries_7d), '최근 7일 조회'],
+    [k.out_of_zone_share == null ? '비공개' : k.out_of_zone_share + '%', '선포 범위 밖 지역 조회 비율'], [show(k.subscribers), '알림 신청 주민'],
+    [show(k.waiting_expansion), '선포 확대 시 새로 알림 받을 주민'],
+    [d.feedback ? (d.feedback.helpful_rate == null ? (d.feedback.responses ? '비공개' : '-') : d.feedback.helpful_rate + '%') : '-',
+     `'도움이 됐어요' 응답 비율${d.feedback && d.feedback.responses ? ` (${d.feedback.responses}명 응답)` : ''}`]
+  ].concat(d.foi ? [[d.foi.total.toLocaleString(), `실제 피해 신고 접수 (정보공개 회신)`]] : [])
+   .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  const todo = [];
+  d.deadlines.forEach(x => todo.push(['w', `${esc(x.name)} 마감 D-${x.d_day} (${md(x.date)})${x.verified ? '' : ' · 언론 보도 기준'}`,
+    `알림 신청 주민 ${typeof x.subscribers === 'number' ? esc(show(x.subscribers)) + '명' : esc(String(x.subscribers).replace(' 미만', '명 미만'))}에게 기한 알림을 보낼 수 있어요 — ${esc(x.rule)}`]));
+  if (d.out_of_zone_hot.length) todo.push(['w', `선포 범위 밖인데 조회가 몰린 곳: ${esc(d.out_of_zone_hot.slice(0, 5).join(' · '))}${d.out_of_zone_hot.length > 5 ? ` 외 ${d.out_of_zone_hot.length - 5}곳` : ''}`,
+    '피해가 넓게 퍼졌다는 신호 — 중앙합동조사·추가 선포 건의 자료로 쓸 수 있어요']);
+  if (d.top_missing.length) todo.push(['i', `주민 ${d.top_missing[0].share}%가 '${esc(d.top_missing[0].condition)}'를 확인하지 못했어요`,
+    '안내문·문자·상담 창구에 확인 방법을 먼저 넣으면 문의가 줄어요']);
+  const rz = d.riskzones || {};
+  const hotRisk = d.emd.filter(e => e.risk_zones && typeof e.total === 'number' && e.total >= 5).map(e => e.emd);
+  if (rz.available && hotRisk.length) todo.push(['i', `조회가 몰린 곳 중 자연재해위험개선지구가 있는 곳: ${esc(hotRisk.slice(0, 5).join(' · '))}`, '복구 후 정비사업·풍수해보험 가입 안내 우선 지역으로 볼 수 있어요']);
+  const fbr = (d.feedback || {}).reasons || [];
+  if (fbr.length) todo.push(['i', `'도움이 안 됐다'는 이유 1위: ${esc(fbr[0].reason)} (${fbr[0].n}명)`, '안내문·상담 창구에서 먼저 보완할 점이에요']);
+  if (d.no_query.length) todo.push(['i', `조회가 없는 읍·면·동: ${esc(d.no_query.join(' · '))}`, '이장·통장 안내, 현수막 등 현장 홍보가 필요한 곳이에요']);
+  if (!todo.length) todo.push(['i', '지금 급한 일은 없어요', '기한 임박·선포 범위 밖 조회 집중이 생기면 여기에 떠요']);
+  $('#todo').innerHTML = todo.map(([c, t, s]) => `<li><div class="ic ${c}">${c === 'w' ? '!' : 'i'}</div><div><b>${t}</b><span class="meta">${s}</span></div></li>`).join('');
+
+  const max = Math.max(1, ...d.trend.map(t => num(t.n)));
+  $('#trend').innerHTML = d.trend.map(t => {
+    const dec = DECL.includes(t.day);
+    return `<div class="col${dec ? ' dec' : ''}" data-tip="${md(t.day)} · 조회 ${esc(show(t.n))}건${dec ? ' · 선포일' : ''}">${t.n === max ? `<span class="mark">${t.n}</span>` : ''}<div class="bar" style="height:${num(t.n) / max * 100}%"></div></div>`;
+  }).join('');
+  $('#xl').innerHTML = `<span>${md(d.trend[0].day)}</span><span>${md(d.trend[10].day)}</span><span>${md(d.trend[20].day)}</span>`;
+
+  const hb = (rows, label, val, maxv, unit = '') => rows.length ? rows.map(r => `<div class="hb" data-tip="${esc(label(r))} · ${esc(show(val(r)))}${unit}"><span class="t">${esc(label(r))}</span><div class="track"><div class="fill" style="width:${num(val(r)) / maxv * 100}%"></div></div><span class="v">${esc(show(val(r)))}${typeof val(r) === 'number' ? unit : ''}</span></div>`).join('') : '<div class="meta">아직 조회가 없어요</div>';
+  const dm = Math.max(1, ...d.top_programs.map(p => num(p.n)));
+  $('#demand').innerHTML = hb(d.top_programs, p => p.name, p => p.n, dm);
+  $('#missing').innerHTML = hb(d.top_missing, m => m.condition, m => m.share, 100, '%');
+
+  const types = ['침수', '파손', '반파', '전파', '유실'];
+  const cmax = Math.max(1, ...d.emd.flatMap(e => types.map(t => num(e.by_type[t]))));
+  $('#emd').innerHTML = `<tr><th>읍·면·동</th><th><span class="sr">선포 여부</span></th>${types.map(t => `<th style="text-align:center">${t}</th>`).join('')}<th style="text-align:center">계</th>${d.foi ? '<th style="text-align:center">실제 신고</th>' : ''}</tr>` +
+    d.emd.map(e => `<tr><td>${esc(e.emd)}</td><td>${e.in_zone ? '<span class="badge b-zone">선포</span>' : '<span class="badge b-out">범위 밖</span>'}${e.risk_zones ? ` <span class="badge b-risk" data-tip="자연재해위험개선지구 ${e.risk_zones}곳">위험지구 ${e.risk_zones}</span>` : ''}</td>${types.map(t => {
+      const v = e.by_type[t], bg = shade(v, cmax), dark = bg === 'var(--s5)';   // s4 칸은 흰 글씨 대비 3.46 → 검은 글씨(4.79)
+      return `<td class="n" style="background:${bg};color:${dark ? '#fff' : 'var(--ink)'}" data-tip="${esc(e.emd)} · ${t} ${esc(show(v))}건">${v === 0 ? '·' : esc(show(v))}</td>`;
+    }).join('')}<td class="n"><b>${esc(show(e.total))}</b></td>${d.foi ? `<td class="n" data-tip="${esc(e.emd)} 실제 피해 신고 ${e.reported == null ? '자료 없음' : e.reported.toLocaleString() + '건'}">${e.reported == null ? '-' : e.reported.toLocaleString()}</td>` : ''}</tr>`).join('');
+  // 실제 신고(정보공개 회신)와 나란히 — 모의 조회만 있던 현황판에 실제 자료(11.25. 독립 채점)
+  $('#foiNote').textContent = d.foi ? `실제 신고: ${d.foi.what} ${d.foi.total.toLocaleString()}건, ${d.foi.period} — ${d.foi.source}. 운영 중에는 이 칸과 서비스 조회를 나란히 보고, 신고가 많은데 조회가 적은 곳(안내가 닿지 않은 곳)에 문자·방문 안내를 먼저 보내요.` : '';
+  $('#foiNote').hidden = !d.foi;
+
+  $('#rzNote').textContent = rz.available ? `자연재해위험개선지구 ${rz.total}곳 (재난안전데이터공유플랫폼) — 읍·면·동 옆 '위험지구' 표시` : (rz.message || '');
+  $('#foot').innerHTML = `조회 집계: 조회 기준일·읍면동·피해 대상/유형·판정 결과 개수만 저장 — 이름·전화번호·상세 주소·입력 문장은 저장하지 않아요. ` +
+    `사전 접수 기록: 주민 동의를 받은 경우에만 주소·연락처·사진 점검 결과를 받고(이름·주민번호·사진 원본 없음), 마지막 지원 신청 기한 90일 뒤 자동 삭제해요. ` +
+    `알림: ${Object.entries(d.notifications).map(([a, b]) => `${a} ${b}건`).join(', ') || '발송 이력 없음'}`;
+}
+// 사전 접수 피해 기록 — 현장 조사 순서 (2단계 시안, 11.10.)
+const TIER = {'먼저 방문': 't-first', '자료 확인 필요': 't-check', '일반': 't-normal', '자료 갖춤': 't-ready'};
+let RP = null, RPF = '';
+const sig = (v, l) => `<span class="sig ${v === true ? 's-ok' : v === false ? 's-bad' : 's-na'}" data-tip="${l} ${v === true ? '확인' : v === false ? '불일치' : '정보 없음'}">${l}${v === true ? '✓' : v === false ? '✕' : '–'}</span>`;
+function renderReports(d) {
+  RP = d;
+  $('#rpDemo').hidden = !d.demo; $('#rpDemo').style.display = d.demo ? '' : 'none';
+  $('#rpTiers').innerHTML = `<button data-t="" class="${RPF ? '' : 'on'}">전체 <b>${d.total}</b></button>` +
+    Object.entries(d.by_tier).map(([t, n]) => `<button data-t="${esc(t)}" class="${RPF === t ? 'on' : ''}"><span class="badge ${TIER[t]}">${esc(t)}</span><b>${n}</b></button>`).join('');
+  const rows = d.rows.filter(r => !RPF || r.tier === RPF);
+  $('#rp').innerHTML = `<tr><th>순서</th><th>분류</th><th>위치</th><th>피해</th><th>접수</th><th>사진 점검</th><th>이유</th></tr>` + (rows.length ? rows.map(r =>
+    `<tr><td class="n">${r.rank}</td><td><span class="badge ${TIER[r.tier]}">${esc(r.tier)}</span></td>
+      <td><b>${esc(r.emd)}</b><div class="why">${esc(r.addr)} · ${esc(r.phone)}</div></td>
+      <td>${esc(r.target)} ${esc(r.damage_type)}<div class="why">${esc(r.tenure)}</div></td><td>${md(r.created)}</td>
+      <td>${r.n_photos ? `${r.n_photos}장<br>${sig(r.time_ok, '시각')}${sig(r.place_ok, '위치')}${sig(r.flood_hit, '침수')}` : '<span class="sig s-bad">없음</span>'}</td>
+      <td class="why">${r.reasons.map(esc).join('<br>') || '—'}</td></tr>`).join('') : `<tr><td colspan="7" class="meta">기준일까지 접수된 기록이 없어요${d.total ? '' : ' — 아래 시연 데이터 넣기로 확인할 수 있어요'}</td></tr>`);
+  $('#rpRules').innerHTML = d.rules.map(x => `<li>${esc(x)}</li>`).join('');
+}
+$('#rpTiers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !RP) return; RPF = b.dataset.t; renderReports(RP); });
+
+async function load() {
+  $('#err').textContent = '';
+  try {
+    const [d, rp] = await Promise.all([api(`/api/gov/dashboard?sigungu=${$('#sg').value}&as_of=${$('#asof').value}`),
+                                       api(`/api/gov/reports?sigungu=${$('#sg').value}&as_of=${$('#asof').value}`)]);
+    render(d); renderReports(rp);
+  } catch (e) { $('#err').textContent = e.message; }
+  loadArea();
+}
+// 공공데이터(11.21.) — 침수흔적도·재해구호 상황보고. 키가 없으면 '연결 예정'
+async function loadArea() {
+  const sg = $('#sg').value;
+  const empty = (d, what) => `<p class="meta">${esc(d.message || (d.available ? `${what} 기록이 없어요.` : '데이터 연결 전이에요.'))}</p>`;
+  try {
+    const f = await (await fetch(`/api/area/flood-traces?sigungu=${sg}`)).json(), a = f.area;
+    $('#flood').innerHTML = a ? `<p class="big" style="font-size:18px;font-weight:700;margin:0 0 6px">침수 기록 ${a.records.toLocaleString()}건 · 가장 깊었던 침수 ${a.max_depth_m}m</p>
+      <table><tr><th>연도</th><th>재해</th><th>기록</th></tr>${a.events.slice(0, 8).map(e => `<tr><td>${esc(e.year)}</td><td>${esc(e.name)}${e.cause ? `<div class="meta">${esc(e.cause)}</div>` : ''}</td><td>${e.records}건</td></tr>`).join('')}</table>` : empty(f, '침수');
+  } catch { $('#flood').innerHTML = '<p class="meta">불러오지 못했어요.</p>'; }
+  try {
+    const r = await (await fetch(`/api/area/relief-reports?sigungu=${sg}`)).json();
+    $('#relief').innerHTML = r.reports && r.reports.length ? `<table><tr><th>피해 일시</th><th>원인 · 대피·이재민</th></tr>${r.reports.slice(0, 6).map(x => `<tr><td>${esc(String(x.at || '').slice(0, 16))}</td><td>${esc(x.cause)}${x.dead || x.injured ? ` <span class="badge">사망 ${x.dead} · 부상 ${x.injured}</span>` : ''}${x.evacuees ? `<div class="meta">${esc(x.evacuees)}</div>` : ''}</td></tr>`).join('')}</table>` : empty(r, '재해구호 상황보고');
+  } catch { $('#relief').innerHTML = '<p class="meta">불러오지 못했어요.</p>'; }
+}
+$('#sg').onchange = load;
+$('#preset').onchange = () => { $('#asof').value = $('#preset').value; load(); };
+$('#asof').onchange = load;
+$('#seed').onclick = async () => { try { await api('/api/admin/demo/seed', 'POST'); load(); } catch (e) { $('#err').textContent = e.message; } };
+$('#clear').onclick = async () => { try { await api('/api/admin/demo', 'DELETE'); load(); } catch (e) { $('#err').textContent = e.message; } };
+meta().then(load);
+</script>
+</body>
+</html>

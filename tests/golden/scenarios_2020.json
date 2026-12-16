@@ -1,0 +1,291 @@
+{
+ "_note": "2020년 9월 태풍 시연 재난 정답셋 — 선포 날짜·개수는 행안부 원문, 읍면 이름은 청와대 브리핑 인용 보도, 금액은 정책브리핑. 11.10.",
+ "status": "draft",
+ "event": "EV-2020-09-TYPHOON",
+ "scenarios": [
+  {
+   "id": "T01",
+   "desc": "울릉 울릉읍 침수, 선포 전(9/14) — 특별재난 혜택 아직 없음, 침수 200만 원",
+   "profile": {
+    "sigungu_code": "47940",
+    "emd": "울릉읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-14",
+   "expect": {
+    "include": {
+     "D02": "현재 확인 가능",
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    },
+    "cash": {
+     "D02": 2000000
+    },
+    "deadline": {
+     "D01": "2020-09-17"
+    },
+    "deadline_verified": {
+     "D01": false
+    }
+   },
+   "basis": [
+    "행안부 2020.9.29. 보도자료 첨부(1차 9.15. 5개 시·군 / 2차 9.23. 5개 시·군·19개 읍·면·동, 선포 지도) + 청와대 브리핑 인용 보도(지역 이름)",
+    "정책브리핑(KTV) 2020.8. 재난지원금 상향: 침수 200만, 전파 1,600만 원",
+    "자연재난 구호 및 복구 비용 부담기준 등에 관한 규정 제9조제2항(재난 종료 후 10일)"
+   ]
+  },
+  {
+   "id": "T02",
+   "desc": "울릉 울릉읍 침수, 1차 선포 후(9/16) — 해당",
+   "profile": {
+    "sigungu_code": "47940",
+    "emd": "울릉읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-16",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.29. 보도자료 첨부(1차 9.15. 5개 시·군 / 2차 9.23. 5개 시·군·19개 읍·면·동, 선포 지도) + 청와대 브리핑 인용 보도(지역 이름)"
+   ]
+  },
+  {
+   "id": "T03",
+   "desc": "포항(전역) 침수, 1차 선포 후 — 포항은 2차에 선포",
+   "profile": {
+    "sigungu_code": "47110",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-16",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.29. 보도자료 첨부(1차 9.15. 5개 시·군 / 2차 9.23. 5개 시·군·19개 읍·면·동, 선포 지도) + 청와대 브리핑 인용 보도(지역 이름)",
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)"
+   ]
+  },
+  {
+   "id": "T04",
+   "desc": "포항(전역) 침수, 2차 선포 후 — 해당",
+   "profile": {
+    "sigungu_code": "47110",
+    "emd": "",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-24",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)"
+   ]
+  },
+  {
+   "id": "T05",
+   "desc": "청송 파천면 침수, 2차 선포 후 — 해당",
+   "profile": {
+    "sigungu_code": "47750",
+    "emd": "파천면",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-24",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)"
+   ]
+  },
+  {
+   "id": "T06",
+   "desc": "청송 진보면 침수, 2차 선포 후 — 4개 읍면만 선포라 해당 없음",
+   "profile": {
+    "sigungu_code": "47750",
+    "emd": "진보면",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-24",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)"
+   ]
+  },
+  {
+   "id": "T07",
+   "desc": "거제 장평동 침수, 2차 선포 후 — 해당",
+   "profile": {
+    "sigungu_code": "48310",
+    "emd": "장평동",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-24",
+   "expect": {
+    "include": {
+     "S26": "현재 확인 가능",
+     "S29": "현재 확인 가능",
+     "S33": "현재 확인 가능"
+    },
+    "cash": {
+     "D02": 2000000
+    }
+   },
+   "basis": [
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)",
+    "정책브리핑(KTV) 2020.8. 재난지원금 상향: 침수 200만, 전파 1,600만 원"
+   ]
+  },
+  {
+   "id": "T08",
+   "desc": "거제 고현동 침수, 2차 선포 후 — 동부면·장평동만 선포라 해당 없음",
+   "profile": {
+    "sigungu_code": "48310",
+    "emd": "고현동",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-24",
+   "expect": {
+    "include": {
+     "S26": "조건 변경 시 재확인",
+     "S29": "조건 변경 시 재확인",
+     "S33": "조건 변경 시 재확인"
+    }
+   },
+   "basis": [
+    "행안부 2020.9.24. 보도자료(2차 선포) + 청와대 브리핑 인용 보도 3곳(읍·면·동 이름)"
+   ]
+  },
+  {
+   "id": "T09",
+   "desc": "울릉 전파 — 2020년 정액 1,600만 원(면적 무관)",
+   "profile": {
+    "sigungu_code": "47940",
+    "emd": "울릉읍",
+    "target": "주택",
+    "damage_type": "전파",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3,
+     "floor_area_m2": 70
+    }
+   },
+   "as_of": "2020-09-16",
+   "expect": {
+    "cash": {
+     "D02B": 16000000
+    }
+   },
+   "basis": [
+    "정책브리핑(KTV) 2020.8. 재난지원금 상향: 침수 200만, 전파 1,600만 원"
+   ]
+  },
+  {
+   "id": "T10",
+   "desc": "울릉 침수 — 당시 단가를 모르는 장기구호비는 금액 합산 안 함",
+   "profile": {
+    "sigungu_code": "47940",
+    "emd": "울릉읍",
+    "target": "주택",
+    "damage_type": "침수",
+    "extra": {
+     "is_resident": true,
+     "is_owner": true,
+     "is_tenant": false,
+     "household_size": 3
+    }
+   },
+   "as_of": "2020-09-16",
+   "expect": {
+    "no_cash": [
+     "D05"
+    ]
+   },
+   "basis": [
+    "2020년 장기구호비 단가 원문 미확인 → 현행 단가로 계산하지 않음(정확도 원칙)"
+   ]
+  }
+ ]
+}
