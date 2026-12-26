@@ -116,7 +116,7 @@ Windows는 `로컬시연_실행.bat`.
 | `python kb/build_programs.py` | Layer 1 수정 후 `programs.json` 재생성 |
 | `python engine/match.py` | 엔진만 실행(외부 패키지 없음) |
 
-## 정확도 (자체 정답셋, 외부 검토 전)
+## 정확도 (자체 정답셋, 일부 담당 공무원 검토 반영)
 
 | 재난 | 확인 항목 | 시나리오 |
 |---|---|---|
